@@ -31,3 +31,10 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 - `.gitignore`, `.gitattributes`, `.editorconfig`: repo hygiene from CLAUDE.md.
 - Local git identity: `newlifedc-web` noreply address; global config untouched.
 - `CLAUDE.md`: real GitHub account name and the deploy-key rule.
+
+## [2026-12-14] implement | First push to GitHub
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-14-git-setup.md
+
+- Pushed `main` to `github.com/newlifedc-web/website` (public) over a repository-only deploy key.
+- Plan closed with implementation notes.
