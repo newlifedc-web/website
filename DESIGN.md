@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Design spec for the New Life Church site, design option A (custom Bootstrap). Source: the home page mockup of 2026-11-23 (`../design-mockup/`), not yet approved by the pastor. Read before any UI work.
+Design spec for the New Life Church site, design option A (custom Bootstrap). Source: the home page mockup of 2026-11-23 ([dev-docs/mockup/](dev-docs/mockup/index.md)), not yet approved by the pastor. Read before any UI work.
 
 ## Principles
 

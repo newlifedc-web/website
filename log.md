@@ -38,3 +38,10 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 
 - Pushed `main` to `github.com/newlifedc-web/website` (public) over a repository-only deploy key.
 - Plan closed with implementation notes.
+
+## [2026-12-14] add | Home page mockup
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-14-add-mockup.md
+
+- `dev-docs/mockup/`: `en.html`, `ru.html`, `style.css` from the mockup of 2026-11-23. Screenshots and PDF left out: they show children in a video frame.
+- `CLAUDE.md`, `DESIGN.md`: point to the mockup inside the repository.

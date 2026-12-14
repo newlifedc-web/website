@@ -1,0 +1,100 @@
+/* New Life Church — design mockup, option A (custom Bootstrap 5).
+   Only brand tokens and a few components live here; layout is plain Bootstrap. */
+:root {
+  --nl-navy: #1f3a5f;
+  --nl-navy-dark: #142740;
+  --nl-teal: #2e7d7a;
+  --nl-gold: #c9a227;
+  --nl-cream: #f7f4ee;
+  --nl-ink: #1b2533;
+  --nl-muted: #5a6575;
+
+  --bs-primary: var(--nl-navy);
+  --bs-primary-rgb: 31, 58, 95;
+  --bs-body-color: var(--nl-ink);
+  --bs-body-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  --bs-link-color: var(--nl-teal);
+  --bs-link-hover-color: var(--nl-navy);
+  --nl-display: "Lora", Georgia, "Times New Roman", serif;
+}
+
+body { background: #fff; }
+h1, h2, h3, .display-font { font-family: var(--nl-display); font-weight: 600; }
+h2 { color: var(--nl-navy); }
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 2000; }
+.skip-link:focus { left: 8px; }
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: var(--nl-navy); --bs-btn-border-color: var(--nl-navy);
+  --bs-btn-hover-bg: var(--nl-navy-dark); --bs-btn-hover-border-color: var(--nl-navy-dark);
+  --bs-btn-active-bg: var(--nl-navy-dark);
+}
+.btn-gold {
+  --bs-btn-color: var(--nl-navy-dark); --bs-btn-bg: var(--nl-gold); --bs-btn-border-color: var(--nl-gold);
+  --bs-btn-hover-color: var(--nl-navy-dark); --bs-btn-hover-bg: #dbb53a; --bs-btn-hover-border-color: #dbb53a;
+  --bs-btn-active-bg: #b8931f; font-weight: 600;
+}
+
+/* Header */
+.site-header { background: var(--nl-navy-dark); }
+.site-header .navbar-brand { line-height: 1.15; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--nl-gold); color: var(--nl-navy-dark);
+  font-family: var(--nl-display); font-weight: 700; font-size: 18px;
+}
+.brand-names .ru { font-family: var(--nl-display); font-size: 1rem; color: #fff; display: block; }
+.brand-names .en { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); display: block; }
+.site-header .nav-link { color: rgba(255,255,255,.85); font-weight: 500; }
+.site-header .nav-link:hover, .site-header .nav-link:focus { color: #fff; }
+.lang-switch .btn { --bs-btn-padding-y: .2rem; --bs-btn-padding-x: .6rem; font-size: .8rem; }
+
+/* Hero: no photo of people on purpose — consent rules for photos are still open */
+.hero {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(201,162,39,.25), transparent 55%),
+    linear-gradient(160deg, var(--nl-navy) 0%, var(--nl-navy-dark) 70%);
+}
+.hero .eyebrow { color: var(--nl-gold); letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; font-weight: 600; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; }
+.hero .mission { font-size: 1.1rem; color: rgba(255,255,255,.85); }
+.service-card { background: #fff; color: var(--nl-ink); border: 0; border-top: 4px solid var(--nl-gold); }
+.service-card .time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--nl-navy); white-space: nowrap; }
+
+/* Sections */
+.section { padding-block: 4rem; }
+.section-alt { background: var(--nl-cream); }
+.section-lead { color: var(--nl-muted); max-width: 60ch; }
+.placeholder-note {
+  display: inline-block; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px;
+  background: #fbf0d9; color: #8a5a00; font-weight: 600;
+}
+
+.card { border-color: #e3e7ec; }
+.card-hover { transition: box-shadow .15s, transform .15s; }
+.card-hover:hover { box-shadow: 0 .5rem 1.25rem rgba(20,39,64,.12); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .card-hover, .card-hover:hover { transition: none; transform: none; } }
+
+.event-date {
+  width: 64px; flex: none; text-align: center; border-radius: .5rem;
+  background: var(--nl-navy); color: #fff; padding: .4rem 0; line-height: 1.1;
+}
+.event-date .d { font-family: var(--nl-display); font-size: 1.6rem; font-weight: 700; display: block; }
+.event-date .m { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+
+.icon-tile {
+  width: 48px; height: 48px; border-radius: .75rem; display: grid; place-items: center;
+  background: rgba(46,125,122,.12); color: var(--nl-teal); font-size: 1.4rem;
+}
+
+.video-frame { border-radius: .75rem; overflow: hidden; background: #000; }
+
+.faith-card { border-left: 4px solid var(--nl-teal); }
+
+/* Footer */
+.site-footer { background: var(--nl-navy-dark); color: rgba(255,255,255,.8); }
+.site-footer a { color: #fff; }
+.site-footer .social a { font-size: 1.4rem; }
