@@ -12,6 +12,8 @@ Website of New Life Church (Церковь «Новой Жизни»), `newlifed
 - [.editorconfig](.editorconfig) — editor settings: UTF-8, LF, two-space indent
 - [.gitattributes](.gitattributes) — LF line endings for text, binary marking for images, fonts and PDFs
 - [.gitignore](.gitignore) — dependencies, build output, local env files, editor and agent leftovers
+- [.nojekyll](.nojekyll) — empty; tells GitHub Pages to serve files as they are, without Jekyll
+- [index.html](index.html) — public start page on GitHub Pages: draft notice and links to the RU/EN mockup
 - [CLAUDE.md](CLAUDE.md) — rules for coding agents and people: stack, practices, plans, repo wiki, Astro 7 traps
 - [DESIGN.md](DESIGN.md) — design spec: colour and font tokens, components, accessibility; read before UI work
 - [log.md](log.md) — append-only change log

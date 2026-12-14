@@ -51,3 +51,11 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small edit)
 
 - `dev-docs/mockup/en.html`, `ru.html`: the four give buttons (header and contact section) open the church's PayPal Giving Fund page, https://www.paypal.com/fundraiser/charity/2238874, in a new tab.
+
+## [2026-12-14] add | Public mockup link on GitHub Pages
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small change; Pages is switched on by the developer)
+
+- `index.html`: start page for the Pages site with a draft notice and RU/EN links.
+- `.nojekyll`: serve files as they are.
+- `dev-docs/mockup/en.html`, `ru.html`, `style.css`: draft banner and `noindex`, since the link may be forwarded and must not compete with the real church site in search.

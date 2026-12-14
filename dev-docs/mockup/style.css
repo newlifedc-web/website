@@ -23,6 +23,12 @@ h1, h2, h3, .display-font { font-family: var(--nl-display); font-weight: 600; }
 h2 { color: var(--nl-navy); }
 
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 2000; }
+
+/* Shown on every mockup page: the mockup is public and may be forwarded */
+.draft-banner {
+  background: #fbf0d9; color: #5c3d00; border-bottom: 2px solid var(--nl-gold);
+  font: 600 14px/1.4 "Inter", "Segoe UI", system-ui, sans-serif; text-align: center; padding: 8px 16px;
+}
 .skip-link:focus { left: 8px; }
 
 /* Buttons */

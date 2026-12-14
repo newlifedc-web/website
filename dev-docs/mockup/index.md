@@ -1,6 +1,6 @@
 # dev-docs/mockup/
 
-Static home page mockup of 2026-11-23, design option A (Bootstrap 5.3 from a CDN), not yet approved by the pastor. Event dates are samples. Open the HTML files in a browser; internet is needed for fonts, Bootstrap and the YouTube embed.
+Static home page mockup of 2026-11-23, design option A (Bootstrap 5.3 from a CDN), not yet approved by the pastor. Event dates are samples. Public on GitHub Pages for group review, with a draft banner and `noindex` on every page. Open the HTML files in a browser; internet is needed for fonts, Bootstrap and the YouTube embed.
 
 ## Files
 
