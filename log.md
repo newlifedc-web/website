@@ -1,0 +1,33 @@
+# log.md
+
+Append-only change log (newest at the bottom). Format and types: see "Repo wiki" in CLAUDE.md.
+
+## [2026-12-13] plan | Project guidelines
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-13-project-guidelines.md
+
+- Plan to adapt the shared project-guidelines kit to this project's stack.
+
+## [2026-12-13] add | Project guidelines
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-13-project-guidelines.md
+
+- `CLAUDE.md`: project rules adapted from the shared template to Astro 7, Markdown, Bootstrap 5.3, TypeScript 6.0, static hosting; owner decisions not yet made are marked TBD.
+- `DESIGN.md`: design spec from the home page mockup (tokens, components, accessibility).
+- `docs/adr/0001-stack.md`: stack decision; hosting left open.
+- `index.md`, `log.md`, `dev-docs/plans/_template.md`, `docs/adr/0000-template.md`: repo wiki and templates.
+
+## [2026-12-13] decision | Owner decisions on hosting, workflow, translations, accessibility
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-13-owner-decisions.md
+
+- `docs/adr/0002-hosting-workflow-content.md`: GitHub Pages; direct to `main` until launch, then PRs approved by the other team member; original-with-notice for missing translations; WCAG 2.2 AA with axe in CI; `Co-Authored-By` trailer on AI-assisted commits.
+- `CLAUDE.md`, `DESIGN.md`, `docs/adr/0001-stack.md`: TBD items replaced; new open item: how the pastor previews changes on GitHub Pages.
+
+## [2026-12-14] add | Git setup with the church identity
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-14-git-setup.md
+
+- `.gitignore`, `.gitattributes`, `.editorconfig`: repo hygiene from CLAUDE.md.
+- Local git identity: `newlifedc-web` noreply address; global config untouched.
+- `CLAUDE.md`: real GitHub account name and the deploy-key rule.

@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Local environment: real values never go to git (see .env.example once it exists)
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Agent tooling
+.playwright-mcp/
+.claude/settings.local.json
+
+# Logs
+*.log
+npm-debug.log*

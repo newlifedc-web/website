@@ -1,0 +1,15 @@
+# dev-docs/plans/
+
+Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). Newest at the bottom.
+
+## Files
+
+- [\_template.md](_template.md) — copy this to start a plan
+
+## Plans
+
+| Date       | Plan                                                                    | Status | By                          |
+| ---------- | ----------------------------------------------------------------------- | ------ | --------------------------- |
+| 2026-12-13 | [Project guidelines](2026-12-13-project-guidelines.md)                  | done   | Claude Code (claude-opus-5-5) |
+| 2026-12-13 | [Owner decisions on TBD items](2026-12-13-owner-decisions.md)           | done   | Claude Code (claude-opus-5-5) |
+| 2026-12-14 | [Git setup with the church identity](2026-12-14-git-setup.md)          | in-progress | Claude Code (claude-opus-5-5) |
