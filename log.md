@@ -59,3 +59,9 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small 
 - `index.html`: start page for the Pages site with a draft notice and RU/EN links.
 - `.nojekyll`: serve files as they are.
 - `dev-docs/mockup/en.html`, `ru.html`, `style.css`: draft banner and `noindex`, since the link may be forwarded and must not compete with the real church site in search.
+
+## [2026-12-14] change | Mockup: Telegram link in the footer
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small edit)
+
+- `dev-docs/mockup/en.html`, `ru.html`: Telegram icon after Instagram, linking to the church's Telegram group.
