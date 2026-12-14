@@ -45,3 +45,9 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 
 - `dev-docs/mockup/`: `en.html`, `ru.html`, `style.css` from the mockup of 2026-11-23. Screenshots and PDF left out: they show children in a video frame.
 - `CLAUDE.md`, `DESIGN.md`: point to the mockup inside the repository.
+
+## [2026-12-14] change | Mockup: give buttons link to PayPal
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small edit)
+
+- `dev-docs/mockup/en.html`, `ru.html`: the four give buttons (header and contact section) open the church's PayPal Giving Fund page, https://www.paypal.com/fundraiser/charity/2238874, in a new tab.
