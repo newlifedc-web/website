@@ -65,3 +65,19 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small 
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (small edit)
 
 - `dev-docs/mockup/en.html`, `ru.html`: Telegram icon after Instagram, linking to the church's Telegram group.
+
+## [2026-12-14] add | Mockup: Ukrainian page and event card fix
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (mockup change at the owner's request for team testing)
+
+- `dev-docs/mockup/uk.html`: Ukrainian home page. **AI draft translation of `ru.html`**, marked as such in its draft banner; a native speaker must proofread it. The church's official names stay in Russian and English (`lang="ru"` / `lang="en"`).
+- `dev-docs/mockup/en.html`, `ru.html`: language switcher EN · RU · UA.
+- `index.html`: "Українська" button on the start page.
+- `dev-docs/mockup/style.css`, event cards in all pages: fix text overflowing the Dec 13 card in phone landscape (reported by Eddie): the text column can shrink, words hyphenate or wrap, and cards are two per row on medium screens.
+- Verified in RU, EN, UK at 375, 844 and 1280 px: no overflow on the page or inside cards.
+
+## [2026-12-14] decision | Ukrainian in the mockup
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
+
+- The owner asked to add Ukrainian to the mockup now so the team can test it. This is a mockup-only exception to "never machine-translate": the real site still uses human translations only. Whether Ukrainian is in version 1 (the case study puts it out of scope) is decided by the team and the pastor.
