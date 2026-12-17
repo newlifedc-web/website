@@ -81,3 +81,18 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (mockup
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
 
 - The owner asked to add Ukrainian to the mockup now so the team can test it. This is a mockup-only exception to "never machine-translate": the real site still uses human translations only. Whether Ukrainian is in version 1 (the case study puts it out of scope) is decided by the team and the pastor.
+
+## [2026-12-16] plan | Mockup review follow-ups
+
+By: Claude (claude-fable-5-2) for a design reviewer · Plan: dev-docs/plans/2026-12-16-mockup-review-follow-ups.md
+
+- Plan to record the review of the home page mockup, its open questions, a proposed theming decision and a link to three design options.
+
+## [2026-12-16] add | Mockup review, design options and proposed ADR 0003
+
+By: Claude (claude-fable-5-2) for a design reviewer · Plan: dev-docs/plans/2026-12-16-mockup-review-follow-ups.md
+
+- `dev-docs/reviews/`: new folder. `2026-12-16-home-page-mockup.md` links three design options (A · Gold line, B · Front door, C · Bulletin), lists what holds up, six open questions, edits left to the tech team and the measured requirements for the build.
+- `docs/adr/0003-bootstrap-theming.md`: **proposed**, not accepted. Setting a few `--bs-*` variables does not theme Bootstrap 5.3; proposes one override file plus a guard test. Compiling from Sass was checked: Bootstrap 5.3.9 builds with `sass` 1.109.0 but not with `sass` 2.1.0.
+- `index.md`, `dev-docs/index.md`: summaries now mention the Ukrainian mockup page and the reviews folder.
+- Not changed: the mockup pages, `style.css`, `DESIGN.md`, `CLAUDE.md`, earlier log entries and plans. Hosting, Ukrainian at launch and the translation rule are left to the tech team.

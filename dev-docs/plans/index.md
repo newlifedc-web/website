@@ -14,3 +14,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-13 | [Owner decisions on TBD items](2026-12-13-owner-decisions.md)           | done   | Claude Code (claude-opus-5-5) |
 | 2026-12-14 | [Git setup with the church identity](2026-12-14-git-setup.md)          | done   | Claude Code (claude-opus-5-5) |
 | 2026-12-14 | [Add the home page mockup](2026-12-14-add-mockup.md)                    | done   | Claude Code (claude-opus-5-5) |
+| 2026-12-16 | [Mockup review follow-ups](2026-12-16-mockup-review-follow-ups.md)      | done   | Claude (claude-fable-5-2)   |
