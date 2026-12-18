@@ -81,3 +81,9 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none (mockup
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
 
 - The owner asked to add Ukrainian to the mockup now so the team can test it. This is a mockup-only exception to "never machine-translate": the real site still uses human translations only. Whether Ukrainian is in version 1 (the case study puts it out of scope) is decided by the team and the pastor.
+
+## [2026-12-18] decision | Launch target moved to Easter 2027
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
+
+- The owner confirmed that version 1 launches by Easter 2027 instead of the 2027-01-10 demo, so the team works without deadline pressure. `CLAUDE.md` Status updated.

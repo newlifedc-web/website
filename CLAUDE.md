@@ -12,7 +12,7 @@ Team: pastor (approves content and design), church tech team of two (build the s
 
 ## Status
 
-Building version 1 for the demo at the Sunday service on **2027-01-10** (scope: case study of 2026-10-31; plan to be written as `dev-docs/plans/<date>-v1-scope.md`).
+Building version 1 for launch by **Easter 2027**. The target moved from the 2027-01-10 demo on 2026-12-18 so the team works without deadline pressure (scope: case study of 2026-10-31; plan to be written as `dev-docs/plans/<date>-v1-scope.md`).
 In scope now: theme and home page, EN and RU, events, announcements, all old photo galleries, latest YouTube service, preview before publish, privacy-friendly analytics.
 Out of scope: Ukrainian and other languages, statistics dashboard, automatic Facebook posting, any CMS, database or user sign-in. Don't build features outside the agreed scope.
 
