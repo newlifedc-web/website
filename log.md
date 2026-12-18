@@ -87,3 +87,9 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
 
 - The owner confirmed that version 1 launches by Easter 2027 instead of the 2027-01-10 demo, so the team works without deadline pressure. `CLAUDE.md` Status updated.
+
+## [2026-12-18] decision | Launch date: Easter, 2027-03-28
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
+
+- The owner chose Western Easter, 2027-03-28, as the launch date. `CLAUDE.md` Status updated.
