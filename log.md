@@ -93,3 +93,10 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: none
 
 - The owner chose Western Easter, 2027-03-28, as the launch date. `CLAUDE.md` Status updated.
+
+## [2026-12-18] plan | Version 1 scope and schedule to Easter 2027
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-18-v1-scope.md
+
+- Nine stages from 2026-12-19 to the launch on 2027-03-28, each with a "done when"; one buffer week before the DNS switch.
+- `CLAUDE.md` Status now points to this plan.
