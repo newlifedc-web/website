@@ -138,3 +138,10 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 
 - Section 05 of `en.html`, `ru.html`, `uk.html` titled "Christianity" / «Христианство» / «Християнство» (was a placeholder); new menu item after "About us" links to it (owner chose the menu over a hero button).
 - `style.css`: tighter menu spacing from 1200 to 1399 px so the six-item Russian menu fits one line. `DESIGN.md` updated.
+
+## [2026-12-19] plan | Polish the option C mockup
+
+By: Claude (claude-opus-5-5) for a team member · Plan: dev-docs/plans/2026-12-19-mockup-polish.md
+
+- Audit of the option C mockup in EN, RU and UK at 320–1440 px. Stacked buttons have different widths (hero, sermon, contact). The RU header ends 6 px past the content edge at 1200–1399 px and takes three rows at 320 px (UK too). RU and UK have short words hanging at line ends. Faith-card links are out of line. Two text colours and some focus rings fail AA.
+- Fixes are listed by area with file and selector; nothing is implemented yet.
