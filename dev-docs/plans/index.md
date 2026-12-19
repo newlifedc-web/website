@@ -17,3 +17,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-18 | [Version 1 scope and schedule to Easter 2027](2026-12-18-v1-scope.md)  | planned | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Mockup redesigned in option C](2026-12-19-mockup-option-c.md)          | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Dove badge in the mockup header and footer](2026-12-19-logo-badge.md)   | done    | Claude Code (claude-opus-5-5) |
+| 2026-12-19 | [Russian church name «Новая жизнь» everywhere](2026-12-19-church-name-ru.md) | done    | Claude Code (claude-opus-5-5) |

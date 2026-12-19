@@ -1,6 +1,6 @@
 # newlife-site/
 
-Website of New Life Church (Церковь «Новой Жизни»), `newlifedc.org`: a static site built with Astro, Markdown and Bootstrap. Current state: rules, design spec and git setup; the Astro project is not created yet. Start here and follow the folder indexes.
+Website of New Life Church (Церковь «Новая жизнь»), `newlifedc.org`: a static site built with Astro, Markdown and Bootstrap. Current state: rules, design spec and git setup; the Astro project is not created yet. Start here and follow the folder indexes.
 
 ## Folders
 

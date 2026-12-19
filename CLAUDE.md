@@ -4,7 +4,7 @@ Guidance for Claude Code and other coding agents working in this repository.
 
 ## Project
 
-The new website of New Life Church (Церковь «Новой Жизни»), a Russian-speaking church in Sterling, Virginia: `newlifedc.org`. It replaces a slow, hard-to-edit WordPress + Divi site with a free, fast, secure static site. Visitors are church members, newcomers and their families, in English and Russian. The church owns every account; the site must be easy to hand over to other volunteers.
+The new website of New Life Church (Церковь «Новая жизнь»), a Russian-speaking church in Sterling, Virginia: `newlifedc.org`. It replaces a slow, hard-to-edit WordPress + Divi site with a free, fast, secure static site. Visitors are church members, newcomers and their families, in English and Russian. The church owns every account; the site must be easy to hand over to other volunteers.
 
 Most changes will be made with AI assistance, so keep the code simple, consistent, typed and documented.
 
@@ -172,7 +172,7 @@ Types: `plan`, `implement`, `add`, `remove`, `change`, `docs`, `decision`, `lint
 ## Rules
 
 - **Design:** UI follows `DESIGN.md` and the approved mockup. Use the tokens; don't invent colours, fonts or spacing.
-- **Language and content:** English and Russian, equal; the church name always appears in both forms: Церковь «Новой Жизни» and New Life Church. Keep text supplied by the pastor or members exactly as given; don't "fix" or machine-translate it. A missing translation is flagged to the team, not generated.
+- **Language and content:** English and Russian, equal; the church name always appears in both forms: Церковь «Новая жизнь» and New Life Church. Keep text supplied by the pastor or members exactly as given; don't "fix" or machine-translate it. A missing translation is flagged to the team, not generated.
 - **People and photos:** no photos of people without consent; children only with a parent's consent. No members' personal data (phones, home addresses, emails) in the repo: it is public. Only the church's public contacts.
 - **Code:** follow the engineering practices above. Small, clearly named modules; comment the _why_. Add tests with behaviour changes, and run `npm run check` before calling work done.
 - **Git until launch:** commit directly to `main`; run `npm run check` before every push. **From launch** (before the DNS switch): a branch per change → pull request → pastor approves the content → the other tech-team member approves the PR → merge to protected `main` = live. Keep `main` green.

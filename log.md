@@ -118,3 +118,10 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 - `dev-docs/mockup/logo-badge.svg`: the dove and open book from the church's old logo, traced to a vector, in a gold circle (owner's choice of logo concept C).
 - Header and footer of `en.html`, `ru.html`, `uk.html` show the badge instead of the "NL" placeholder; both church names stay as text.
 - The previous version is tagged `mockup-before-logo` on GitHub for rollback. `DESIGN.md` "Open: logo" updated; the pastor has not approved the logo yet.
+
+## [2026-12-19] decision | Russian church name: Церковь «Новая жизнь»
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-19-church-name-ru.md
+
+- The owner decided the Russian name is Церковь «Новая жизнь» (not «Новой Жизни»), on the Russian and Ukrainian pages and next to New Life Church on the English page.
+- Updated the mockup (`en.html`, `ru.html`, `uk.html`), the start page `index.html`, `CLAUDE.md`, `DESIGN.md` and `index.md`. Earlier log entries and plans keep the old name as history.
