@@ -90,6 +90,8 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .brand-sub { display: block; font-size: .78rem; color: rgba(255,255,255,.75); }
 .site-header .nav-link { color: rgba(255,255,255,.9); font-weight: 500; white-space: nowrap; }
 @media (min-width: 1200px) { .site-header .container { flex-wrap: nowrap !important; } .site-header .nav-link { padding-inline: .5rem; } }
+/* Six menu items + language switch + Give fit one line from 1200 px only with tighter spacing (Russian is the longest) */
+@media (min-width: 1200px) and (max-width: 1399.98px) { .site-header .navbar-nav { --bs-navbar-nav-link-padding-x: .25rem; } .header-actions { gap: .5rem; } }
 .site-header .nav-link:hover, .site-header .nav-link:focus-visible { color: #fff; }
 .header-actions { display: flex; align-items: center; gap: .75rem; }
 .lang-switch { display: flex; flex-wrap: nowrap; align-items: center; list-style: none; margin: 0; padding: 0; white-space: nowrap; }

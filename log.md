@@ -131,3 +131,10 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-19-menu-about.md
 
 - First menu item of `en.html`, `ru.html`, `uk.html` renamed to "About us" / «О нас» / «Про нас» and linked to section 03 (`#about`) instead of the top of the page.
+
+## [2026-12-19] change | Section 05 "Christianity" and a menu item for it
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-19-christianity-section.md
+
+- Section 05 of `en.html`, `ru.html`, `uk.html` titled "Christianity" / «Христианство» / «Християнство» (was a placeholder); new menu item after "About us" links to it (owner chose the menu over a hero button).
+- `style.css`: tighter menu spacing from 1200 to 1399 px so the six-item Russian menu fits one line. `DESIGN.md` updated.

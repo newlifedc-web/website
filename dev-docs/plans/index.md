@@ -19,3 +19,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-19 | [Dove badge in the mockup header and footer](2026-12-19-logo-badge.md)   | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Russian church name «Новая жизнь» everywhere](2026-12-19-church-name-ru.md) | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Menu item "About us" links to the About section](2026-12-19-menu-about.md) | done    | Claude Code (claude-opus-5-5) |
+| 2026-12-19 | [Section 05 "Christianity" and its menu item](2026-12-19-christianity-section.md) | done    | Claude Code (claude-opus-5-5) |
