@@ -7,72 +7,78 @@
 <title>[DRAFT] New Life Church — Russian-speaking church in Sterling, VA</title>
 <meta name="description" content="New Life Church (Церковь «Новой Жизни»): a Russian-speaking church in Sterling, Virginia. Sunday service at 11:00 am.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap&subset=cyrillic">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="draft-banner" role="note">DRAFT MOCKUP for review · event dates are samples · not the live site</div>
-<a class="skip-link btn btn-light" href="#main">Skip to content</a>
+<a class="skip-link btn btn-white" href="#main">Skip to content</a>
 
-<header class="site-header sticky-top">
-  <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Main">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="en.html">
+<header class="site-header sticky-top on-navy">
+  <nav class="navbar navbar-expand-xl navbar-dark py-2" aria-label="Main">
+    <div class="container flex-wrap">
+      <a class="brand" href="en.html">
         <span class="brand-mark" aria-hidden="true">NL</span>
-        <span class="brand-names"><span class="ru" lang="ru">Церковь «Новой Жизни»</span><span class="en">New Life Church</span></span>
+        <span><span class="brand-name">New Life Church</span><span class="brand-sub" lang="ru">Церковь «Новой Жизни»</span></span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="nav">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav mx-xl-auto">
           <li class="nav-item"><a class="nav-link" href="#new">I'm new</a></li>
           <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
           <li class="nav-item"><a class="nav-link" href="#ministries">Ministries</a></li>
           <li class="nav-item"><a class="nav-link" href="#sermon">Sermons</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-        <div class="d-flex align-items-center gap-2 ms-lg-3">
-          <div class="btn-group lang-switch" role="group" aria-label="Language">
-            <a class="btn btn-light active" href="en.html" aria-current="page">EN</a>
-            <a class="btn btn-outline-light" href="ru.html" lang="ru" hreflang="ru">RU</a>
-            <a class="btn btn-outline-light" href="uk.html" lang="uk" hreflang="uk">UA</a>
-          </div>
-          <a class="btn btn-gold btn-sm" href="https://www.paypal.com/fundraiser/charity/2238874" target="_blank" rel="noopener">Give</a>
-        </div>
+      </div>
+      <div class="header-actions">
+        <ul class="lang-switch" aria-label="Language">
+          <li><a href="en.html" aria-current="page">EN</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">РУ</a></li>
+          <li><a href="uk.html" lang="uk" hreflang="uk">УК</a></li>
+        </ul>
+        <a class="btn btn-gold" href="https://www.paypal.com/fundraiser/charity/2238874" target="_blank" rel="noopener">Give</a>
       </div>
     </div>
   </nav>
 </header>
 
 <main id="main">
-  <!-- Hero -->
-  <section class="hero" id="new">
-    <div class="container py-5">
-      <div class="row g-4 align-items-center py-lg-4">
-        <div class="col-lg-7">
-          <p class="eyebrow mb-2">Russian-speaking church · Sterling, VA</p>
-          <h1 class="mb-3">New Life Church<br><span lang="ru">Церковь «Новой Жизни»</span></h1>
-          <p class="mission mb-4">Reach people. Teach the Word. Equip for service. Invest in eternity.</p>
-          <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-gold btn-lg" href="#visit">I'm new here</a>
-            <a class="btn btn-outline-light btn-lg" href="#sermon"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>Watch online</a>
-          </div>
+  <!-- Hero: rail with mission, wide column with both names and the Sunday timetable -->
+  <section class="hero on-navy" id="new">
+    <div class="container">
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="eyebrow mb-3">Russian-speaking church · Sterling, VA</p>
+          <p class="mission mb-0">Reach people.<br>Teach the Word.<br>Equip for service.<br>Invest in eternity.</p>
         </div>
-        <div class="col-lg-5">
-          <div class="card service-card shadow" id="visit">
-            <div class="card-body p-4">
-              <h2 class="h5 mb-3">Join us on Sunday</h2>
-              <ul class="list-unstyled mb-3">
-                <li class="d-flex justify-content-between gap-3 py-2 border-bottom"><span>Sunday service</span><span class="time">11:00 am</span></li>
-                <li class="d-flex justify-content-between gap-3 py-2 border-bottom"><span>Children's Sunday school</span><span class="time">12:15 pm</span></li>
-                <li class="d-flex justify-content-between gap-3 py-2"><span>Adult Sunday school</span><span class="time">12:45 pm</span></li>
-              </ul>
-              <p class="mb-1"><i class="bi bi-geo-alt text-secondary me-1" aria-hidden="true"></i>46611 Jefferson Drive, Sterling, VA 20165</p>
-              <p class="small text-secondary mb-3">Translation into English is available during the service.</p>
-              <a class="btn btn-primary w-100" href="https://www.google.com/maps/search/?api=1&query=46611+Jefferson+Drive+Sterling+VA+20165" target="_blank" rel="noopener">Get directions</a>
+        <div class="col-lg-9">
+          <h1 class="mb-4"><span>New Life Church</span> <span class="second" lang="ru">Церковь «Новой Жизни»</span></h1>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a class="btn btn-gold btn-lg" href="#visit">I'm new here</a>
+            <a class="btn btn-ghost-light btn-lg" href="#sermon"><i class="bi bi-play-circle me-2" aria-hidden="true"></i>Watch online</a>
+          </div>
+          <div class="sunday-card shadow" id="visit">
+            <h2>Join us on Sunday</h2>
+            <div class="row g-0">
+              <div class="col-md-7">
+                <ul class="timetable">
+                  <li><span class="time">11:00<small>am</small></span><span class="what">Sunday service</span></li>
+                  <li><span class="time">12:15<small>pm</small></span><span class="what">Children's Sunday school</span></li>
+                  <li><span class="time">12:45<small>pm</small></span><span class="what">Adult Sunday school</span></li>
+                </ul>
+              </div>
+              <div class="col-md-5">
+                <div class="sunday-place">
+                  <p class="d-flex gap-2 fw-medium mb-2"><i class="bi bi-geo-alt" aria-hidden="true"></i><span>46611 Jefferson Drive,<br>Sterling, VA 20165</span></p>
+                  <p class="small text-secondary mb-3">Translation into English is available during the service.</p>
+                  <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&amp;query=46611+Jefferson+Drive+Sterling+VA+20165" target="_blank" rel="noopener">Get directions <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -80,20 +86,22 @@
     </div>
   </section>
 
-  <!-- Latest sermon -->
-  <section class="section" id="sermon">
+  <!-- 01 Latest sermon -->
+  <section class="section" id="sermon" aria-labelledby="h-sermon">
     <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-5">
-          <h2>Last Sunday's message</h2>
-          <p class="section-lead">Missed the service? Watch the latest sermon, or open the full archive on YouTube.</p>
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="section-num">01</p>
+          <h2 class="section-title" id="h-sermon">Last Sunday's message</h2>
+          <p class="rail-lead">Missed the service? Watch the latest sermon, or open the full archive on YouTube.</p>
           <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-primary" href="https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ/streams" target="_blank" rel="noopener"><i class="bi bi-broadcast me-1" aria-hidden="true"></i>Livestream</a>
-            <a class="btn btn-outline-primary" href="https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ" target="_blank" rel="noopener">All videos</a>
+            <a class="btn btn-navy" href="https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ/streams" target="_blank" rel="noopener"><i class="bi bi-broadcast me-2" aria-hidden="true"></i>Livestream</a>
+            <a class="btn btn-outline-navy" href="https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ" target="_blank" rel="noopener">All videos</a>
           </div>
         </div>
-        <div class="col-lg-7">
-          <div class="ratio ratio-16x9 video-frame shadow-sm">
+        <div class="col-lg-9">
+          <p class="video-caption mb-2"><i class="bi bi-youtube me-2" aria-hidden="true"></i>Latest video from the New Life Church YouTube channel</p>
+          <div class="ratio ratio-16x9 video-frame">
             <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUav9-NDWnoKII_I9-njd7HQ" title="Latest video from the New Life Church YouTube channel" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
           </div>
         </div>
@@ -101,125 +109,137 @@
     </div>
   </section>
 
-  <!-- Events -->
-  <section class="section section-alt" id="events">
+  <!-- 02 Events -->
+  <section class="section section-cream" id="events" aria-labelledby="h-events">
     <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
-        <div>
-          <h2 class="mb-1">Upcoming events</h2>
-          <span class="placeholder-note">Sample dates for the mockup</span>
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="section-num">02</p>
+          <h2 class="section-title" id="h-events">Upcoming events</h2>
+          <p class="mb-3"><span class="sample-tag"><i class="bi bi-calendar3" aria-hidden="true"></i>Sample dates for the mockup</span></p>
+          <a class="text-link" href="#events">All events <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <a class="btn btn-outline-primary" href="#events">All events</a>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-6 col-lg-4">
-          <article class="card card-hover h-100"><div class="card-body d-flex gap-3">
-            <div class="event-date"><span class="d">13</span><span class="m">Dec</span></div>
-            <div><h3 class="h6 mb-1">Christmas musical</h3><p class="small text-secondary mb-0">Sunday, 11:00 am · main hall</p></div>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="card card-hover h-100"><div class="card-body d-flex gap-3">
-            <div class="event-date"><span class="d">10</span><span class="m">Jan</span></div>
-            <div><h3 class="h6 mb-1">Family gathering</h3><p class="small text-secondary mb-0">After the service · fellowship hall</p></div>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="card card-hover h-100"><div class="card-body d-flex gap-3">
-            <div class="event-date"><span class="d">Jul</span><span class="m">2027</span></div>
-            <div><h3 class="h6 mb-1">Camp Pearl 2027</h3><p class="small text-secondary mb-0">Week-long camp for kids ages 7–16</p></div>
-          </div></article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ministries -->
-  <section class="section" id="ministries">
-    <div class="container">
-      <h2>Find your place</h2>
-      <p class="section-lead mb-4">There is a place for everyone in your family.</p>
-      <div class="row g-3">
-        <div class="col-sm-6 col-lg-4"><a class="card card-hover h-100 text-decoration-none text-reset" href="#"><div class="card-body">
-          <div class="icon-tile mb-3"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i></div>
-          <h3 class="h5">Helping Hands</h3><p class="text-secondary mb-0">In a hard season? People from our church are ready to help.</p></div></a></div>
-        <div class="col-sm-6 col-lg-4"><a class="card card-hover h-100 text-decoration-none text-reset" href="#"><div class="card-body">
-          <div class="icon-tile mb-3"><i class="bi bi-house-heart" aria-hidden="true"></i></div>
-          <h3 class="h5">Family ministries</h3><p class="text-secondary mb-0">Connect with other Russian-speaking families in our area.</p></div></a></div>
-        <div class="col-sm-6 col-lg-4"><a class="card card-hover h-100 text-decoration-none text-reset" href="#"><div class="card-body">
-          <div class="icon-tile mb-3"><i class="bi bi-people" aria-hidden="true"></i></div>
-          <h3 class="h5">Young adults</h3><p class="text-secondary mb-0">A group of young people ready to grow and serve.</p></div></a></div>
-        <div class="col-sm-6 col-lg-4"><a class="card card-hover h-100 text-decoration-none text-reset" href="#"><div class="card-body">
-          <div class="icon-tile mb-3"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
-          <h3 class="h5">Friday Fortress</h3><p class="text-secondary mb-0">Friday evening program. Details on the ministry page.</p></div></a></div>
-        <div class="col-sm-6 col-lg-4"><a class="card card-hover h-100 text-decoration-none text-reset" href="#"><div class="card-body">
-          <div class="icon-tile mb-3"><i class="bi bi-book" aria-hidden="true"></i></div>
-          <h3 class="h5">Sunday school</h3><p class="text-secondary mb-0">Classes for children and adults after the service.</p></div></a></div>
-        <div class="col-sm-6 col-lg-4"><a class="card card-hover h-100 text-decoration-none text-reset" href="#"><div class="card-body">
-          <div class="icon-tile mb-3"><i class="bi bi-sun" aria-hidden="true"></i></div>
-          <h3 class="h5">Camp Pearl</h3><p class="text-secondary mb-0">Sleep-away summer camp for kids ages 7–16, twice a summer.</p></div></a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Faith -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <div class="card faith-card h-100"><div class="card-body p-4">
-            <h2 class="h4">Why God?</h2>
-            <p>God, the Creator of the universe, makes Himself known through His Word, the Bible; through creation; and through the perfect life of Jesus Christ.</p>
-            <a href="#">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-          </div></div>
-        </div>
-        <div class="col-lg-6">
-          <div class="card faith-card h-100"><div class="card-body p-4">
-            <h2 class="h4">Why Jesus?</h2>
-            <p>God loves you. Sin separates us from God. Only through Jesus Christ can we know God's love and salvation, and we must receive Him as Savior and Lord.</p>
-            <a href="#">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-          </div></div>
+        <div class="col-lg-9">
+          <div class="event-list">
+            <a class="event-row" href="#events">
+              <div class="event-date"><span class="d">13</span><span class="m">Dec</span></div>
+              <div><h3>Christmas musical</h3><p>Sunday, 11:00 am · main hall</p></div>
+              <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="event-row" href="#events">
+              <div class="event-date"><span class="d">10</span><span class="m">Jan</span></div>
+              <div><h3>Family gathering</h3><p>After the service · fellowship hall</p></div>
+              <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="event-row" href="#events">
+              <div class="event-date"><span class="d">Jul</span><span class="m">2027</span></div>
+              <div><h3>Camp Pearl 2027</h3><p>Week-long camp for kids ages 7–16</p></div>
+              <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About + volunteer -->
-  <section class="section">
+  <!-- 03 About -->
+  <section class="section" id="about" aria-labelledby="h-about">
     <div class="container">
-      <div class="row g-4 g-lg-5">
-        <div class="col-lg-6">
-          <h2>About us</h2>
-          <p>New Life is a Russian-speaking congregation in the Washington, DC area. What started as a gathering of seven people has grown into a community passionate about reaching the lost, preaching the gospel, and investing in eternity.</p>
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="section-num">03</p>
+          <h2 class="section-title" id="h-about">About us</h2>
+        </div>
+        <div class="col-lg-9">
+          <p class="about-lead"><strong>New Life is a Russian-speaking congregation in the Washington, DC area.</strong> What started as a gathering of seven people has grown into a community passionate about reaching the lost, preaching the gospel, and investing in eternity.</p>
           <p class="mb-0">Russians, Ukrainians, Belarusians, Moldovans, Kazakhs and others worship together. Tea and Bible study after every service.</p>
         </div>
-        <div class="col-lg-6">
-          <h2>How you can help</h2>
-          <ul class="list-unstyled mb-0">
-            <li class="py-2 border-bottom"><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Church work days, a few Saturdays a year</li>
-            <li class="py-2 border-bottom"><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Packing food for “Feed My Hungry Children”</li>
-            <li class="py-2 border-bottom"><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Visiting the elderly</li>
-            <li class="py-2 border-bottom"><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Helping at the annual Food Fest</li>
-            <li class="py-2"><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Assisting at yard sales</li>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Ministries (Camp Pearl is listed under Events) -->
+  <section class="section section-cream" id="ministries" aria-labelledby="h-ministries">
+    <div class="container">
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="section-num">04</p>
+          <h2 class="section-title" id="h-ministries">Find your place</h2>
+          <p class="rail-lead">There is a place for everyone in your family.</p>
+        </div>
+        <div class="col-lg-9">
+          <div class="row g-3">
+            <div class="col-12"><a class="ministry" href="#"><span class="icon-tile"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i></span><div><h3>Helping Hands</h3><p>In a hard season? People from our church are ready to help.</p></div></a></div>
+            <div class="col-md-6"><a class="ministry" href="#"><span class="icon-tile"><i class="bi bi-house-heart" aria-hidden="true"></i></span><div><h3>Family ministries</h3><p>Connect with other Russian-speaking families in our area.</p></div></a></div>
+            <div class="col-md-6"><a class="ministry" href="#"><span class="icon-tile"><i class="bi bi-people" aria-hidden="true"></i></span><div><h3>Young adults</h3><p>A group of young people ready to grow and serve.</p></div></a></div>
+            <div class="col-md-6"><a class="ministry" href="#"><span class="icon-tile"><i class="bi bi-shield-check" aria-hidden="true"></i></span><div><h3>Friday Fortress</h3><p>Friday evening program. Details on the ministry page.</p></div></a></div>
+            <div class="col-md-6"><a class="ministry" href="#"><span class="icon-tile"><i class="bi bi-book" aria-hidden="true"></i></span><div><h3>Sunday school</h3><p>Classes for children and adults after the service.</p></div></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Faith: the section title is still an open question for the team -->
+  <section class="section" aria-labelledby="h-faith">
+    <div class="container">
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="section-num">05</p>
+          <h2 class="section-title placeholder" id="h-faith">[Section title]</h2>
+        </div>
+        <div class="col-lg-9">
+          <div class="row g-3">
+            <div class="col-md-6"><div class="faith-card">
+              <h3>Why God?</h3>
+              <p>God, the Creator of the universe, makes Himself known through His Word, the Bible; through creation; and through the perfect life of Jesus Christ.</p>
+              <a class="text-link" href="#">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div></div>
+            <div class="col-md-6"><div class="faith-card">
+              <h3>Why Jesus?</h3>
+              <p>God loves you. Sin separates us from God. Only through Jesus Christ can we know God's love and salvation, and we must receive Him as Savior and Lord.</p>
+              <a class="text-link" href="#">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 How you can help -->
+  <section class="section section-cream" aria-labelledby="h-help">
+    <div class="container">
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <p class="section-num">06</p>
+          <h2 class="section-title" id="h-help">How you can help</h2>
+        </div>
+        <div class="col-lg-9">
+          <ul class="help-list">
+            <li><i class="bi bi-check2" aria-hidden="true"></i><span>Church work days, a few Saturdays a year</span></li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i><span>Packing food for “Feed My Hungry Children”</span></li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i><span>Visiting the elderly</span></li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i><span>Helping at the annual Food Fest</span></li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i><span>Assisting at yard sales</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact / give -->
-  <section class="section hero" id="contact">
+  <!-- Contact and giving -->
+  <section class="contact on-navy" id="contact" aria-labelledby="h-contact">
     <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-7">
-          <h2 class="text-white">Have questions or need prayer?</h2>
-          <p class="mission mb-0">We want to help. Call, write, or just come on Sunday.</p>
+      <div class="section-rule row g-4">
+        <div class="col-lg-3">
+          <h2 id="h-contact">Have questions or need prayer?</h2>
         </div>
-        <div class="col-lg-5" id="give">
-          <div class="d-grid gap-2">
-            <a class="btn btn-light btn-lg" href="tel:+15715944658"><i class="bi bi-telephone me-2" aria-hidden="true"></i>(571) 594-4658</a>
-            <a class="btn btn-outline-light btn-lg" href="mailto:NewLifeDC@gmail.com"><i class="bi bi-envelope me-2" aria-hidden="true"></i>NewLifeDC@gmail.com</a>
-            <a class="btn btn-gold btn-lg" href="https://www.paypal.com/fundraiser/charity/2238874" target="_blank" rel="noopener"><i class="bi bi-heart me-2" aria-hidden="true"></i>Give online</a>
+        <div class="col-lg-9">
+          <p class="lead-light mb-3">We want to help. Call, write, or just come on Sunday.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-white" href="tel:+15715944658"><i class="bi bi-telephone me-2" aria-hidden="true"></i>(571) 594-4658</a>
+            <a class="btn btn-ghost-light" href="mailto:NewLifeDC@gmail.com"><i class="bi bi-envelope me-2" aria-hidden="true"></i>NewLifeDC@gmail.com</a>
+            <a class="btn btn-gold" href="https://www.paypal.com/fundraiser/charity/2238874" target="_blank" rel="noopener"><i class="bi bi-heart me-2" aria-hidden="true"></i>Give online</a>
           </div>
         </div>
       </div>
@@ -227,21 +247,31 @@
   </section>
 </main>
 
-<footer class="site-footer py-4">
-  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
-    <div>
-      <div class="fw-semibold text-white">New Life Church · <span lang="ru">Церковь «Новой Жизни»</span></div>
-      <div class="small">46611 Jefferson Drive, Sterling, VA 20165</div>
-    </div>
-    <div class="social d-flex gap-3" aria-label="Social media">
-      <a href="https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
-      <a href="https://www.facebook.com/newlifedc/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-      <a href="https://www.instagram.com/newlifedc/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-      <a href="https://t.me/+YRwPfUfN6uI3OWQx" target="_blank" rel="noopener" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a>
+<footer class="site-footer on-navy">
+  <div class="container">
+    <div class="footer-inner d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 py-4">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">NL</span>
+        <span><span class="brand-name">New Life Church</span><span class="brand-sub" lang="ru">Церковь «Новой Жизни»</span></span>
+      </div>
+      <p class="mb-0 small"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>46611 Jefferson Drive, Sterling, VA 20165</p>
+      <ul class="social" aria-label="Social media">
+        <li><a href="https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.facebook.com/newlifedc/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.instagram.com/newlifedc/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://t.me/+YRwPfUfN6uI3OWQx" target="_blank" rel="noopener" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
+      </ul>
     </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Close the phone menu after a tap on an in-page link
+  document.querySelectorAll('#nav .nav-link').forEach((link) => link.addEventListener('click', () => {
+    const nav = document.getElementById('nav');
+    if (nav.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+  }));
+</script>
 </body>
 </html>

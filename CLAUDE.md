@@ -167,7 +167,7 @@ Types: `plan`, `implement`, `add`, `remove`, `change`, `docs`, `decision`, `lint
 | `dev-docs/plans/`   | Implementation plans (one per change), with a template                   |
 | `docs/adr/`         | Architecture decision records: `0001` stack, `0002` hosting and workflow |
 | `DESIGN.md`         | Design spec: tokens, components, accessibility. **Read before UI work.** |
-| `dev-docs/mockup/`  | Home page mockup, EN and RU (not yet approved by the pastor)             |
+| `dev-docs/mockup/`  | Home page mockup in design option C: EN, RU and an AI-draft UK page (not yet approved by the pastor) |
 
 ## Rules
 

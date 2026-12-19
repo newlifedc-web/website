@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Design spec for the New Life Church site, design option A (custom Bootstrap). Source: the home page mockup of 2026-11-23 ([dev-docs/mockup/](dev-docs/mockup/index.md)), not yet approved by the pastor. Read before any UI work.
+Design spec for the New Life Church site, design option C "Bulletin" (custom Bootstrap), chosen by the owner on 2026-12-19 from the mockup review's three design options. Source: the home page mockup ([dev-docs/mockup/](dev-docs/mockup/index.md)), not yet approved by the pastor. Read before any UI work.
 
 ## Principles
 
@@ -25,21 +25,26 @@ Bootstrap's `--bs-primary`, body colour and link colours map to these tokens. Do
 
 **Type:** headings in Lora (600/700), text in Inter (400/500/600), both with Cyrillic. Self-host the fonts in the real site (no Google Fonts request) for privacy and speed.
 
-**Spacing:** Bootstrap's scale only. Sections use `4rem` vertical padding.
+**Spacing:** Bootstrap's scale only. Sections use `3.5rem` vertical padding.
+
+**Layout (option C):** every section is a narrow left rail (`col-lg-3`: two-digit section number in teal Lora, title, short lead or links) and a wide column (`col-lg-9`) with the content. A 1 px navy hairline rule sits above each section's row (light on navy). Sections are numbered 01, 02 … in page order; the hero and the contact band are not numbered.
 
 ## Components (`src/components/base/`)
 
-- **Header:** dark navy, sticky; logo mark plus both names; menu; EN | RU switch (current language marked with `aria-current`); gold "Give" button.
-- **Hero:** gradient navy background, no photos of people until the consent rule is decided; mission line; two buttons; Sunday times card with address and directions.
-- **Section:** title (Lora, navy), lead text (muted), content; white or cream background, alternating.
-- **Card:** event card with a date badge; ministry card with an icon tile; faith card with a teal left border.
+- **Header:** dark navy, sticky; logo mark plus both names (the page's language first); menu; language switch with native labels EN · РУ · УК (current language marked with `aria-current`, 44 px targets); gold "Give" button. Below 1200 px the menu collapses, and the language switch and Give stay visible on a second row without opening it.
+- **Hero:** navy gradient, no photos of people until the consent rule is decided. Rail: gold eyebrow and the mission, one sentence per line. Column: both names (second one lighter), two buttons, and the Sunday card set like a timetable (large Lora times, hairline rows) with a cream address panel and a directions button.
+- **Section:** rail and column as above; white or cream background, alternating.
+- **Lists and cards:** events as one bordered list of rows (navy date badge, title, meta, arrow); ministry cards with an icon tile (the first one full width, then two per row); faith cards on cream with a teal left border; the help list as hairline rows with check icons. Camp Pearl is an event, not a ministry card.
 - **Video:** 16:9 frame with rounded corners, YouTube privacy-enhanced embed, lazy loaded.
-- **Footer:** both names, address, social icons (YouTube, Facebook, Instagram).
+- **Contact band:** navy, rail title "Have questions or need prayer?", then phone, email and gold "Give online" buttons.
+- **Footer:** both names, address, social icons (YouTube, Facebook, Instagram, Telegram), 44 px targets.
 
 ## Accessibility
 
 - Target: WCAG 2.2 AA (ADR 0002); axe checks run in CI.
-- Contrast: text on navy is white; gold buttons use dark navy text.
+- Contrast: text on navy is white; gold buttons use dark navy text; gold text only on plain navy.
+- Links and buttons use the brand variants (`btn-navy`, `btn-outline-navy`, `btn-gold`, …) with the full `--bs-btn-*` set: no Bootstrap default blue anywhere (see the review's ADR 0003 proposal).
+- `scroll-padding-top` keeps anchored headings below the sticky header. No `hyphens: auto` in running text.
 - `lang` on every page, and on fragments in the other language (the second church name).
 - Skip link, visible focus ring, keyboard-usable menu, `alt` on every image, icons decorative (`aria-hidden`) unless they are the only label.
 - Respect `prefers-reduced-motion`: no hover lifts or transitions when it is set.

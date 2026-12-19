@@ -100,3 +100,13 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 
 - Nine stages from 2026-12-19 to the launch on 2027-03-28, each with a "done when"; one buffer week before the DNS switch.
 - `CLAUDE.md` Status now points to this plan.
+
+## [2026-12-19] change | Mockup redesigned in option C "Bulletin"
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-19-mockup-option-c.md
+
+- The owner chose design option C from the mockup review's design options. `dev-docs/mockup/en.html`, `ru.html`, `uk.html` and `style.css` are rebuilt in that layout: left rail and wide column, numbered sections on hairline rules, Sunday timetable card, Camp Pearl under Events.
+- Kept: PayPal links in the header and contact band, YouTube, Facebook, Instagram and Telegram links, the three languages (switch labels now EN · РУ · УК), draft banner, `noindex`. Texts are unchanged from the previous pages; the faith section keeps a visible placeholder title until the team names it.
+- Applied the review's cheap build requirements: brand button variants (no Bootstrap blue), gold focus ring, `scroll-padding-top`, no hyphenation in running text, 44 px language and social targets, language switch and Give visible on phones without opening the menu, menu closes after a tap.
+- `DESIGN.md` describes option C; `CLAUDE.md` and the mockup index updated.
+- `README.md` (added by a team member): fixed the broken demo link (`ttps://`) and listed the file in the root index.
