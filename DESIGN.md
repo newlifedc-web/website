@@ -51,6 +51,6 @@ Bootstrap's `--bs-primary`, body colour and link colours map to these tokens. Do
 
 ## Open
 
-- Logo: the mockup uses an "NL" placeholder mark. A real logo is TBD.
+- Logo: the mockup's header and footer use `dev-docs/mockup/logo-badge.svg` (since 2026-12-19): the dove and open book from the church's old logo, traced to a vector, dove slightly bolder, in a gold circle, 44 px (40 px on phones), with both names as text beside it. Not yet approved by the pastor. The previous "NL" placeholder is kept at the git tag `mockup-before-logo`.
 - Photos of people: rule for consent (children especially) is TBD.
 - Dark mode: not planned for version 1.

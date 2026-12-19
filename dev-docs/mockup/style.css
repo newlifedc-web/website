@@ -82,6 +82,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   display: grid; place-items: center; background: var(--nl-gold); color: var(--nl-navy-dark);
   font-family: var(--nl-display); font-weight: 700; font-size: 18px;
 }
+/* Church mark: dove and open book from the old logo in a gold circle (logo-badge.svg) */
+.brand-badge { width: 44px; height: 44px; flex: none; display: block; }
+@media (max-width: 420px) { .brand-badge { width: 40px; height: 40px; } }
 .brand-name { display: block; font-family: var(--nl-display); font-weight: 600; font-size: 1.1rem; color: #fff; white-space: nowrap; }
 @media (max-width: 420px) { .brand-name { font-size: 1rem; } .brand-mark { width: 40px; height: 40px; font-size: 16px; } }
 .brand-sub { display: block; font-size: .78rem; color: rgba(255,255,255,.75); }

@@ -110,3 +110,11 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 - Applied the review's cheap build requirements: brand button variants (no Bootstrap blue), gold focus ring, `scroll-padding-top`, no hyphenation in running text, 44 px language and social targets, language switch and Give visible on phones without opening the menu, menu closes after a tap.
 - `DESIGN.md` describes option C; `CLAUDE.md` and the mockup index updated.
 - `README.md` (added by a team member): fixed the broken demo link (`ttps://`) and listed the file in the root index.
+
+## [2026-12-19] change | Dove badge replaces the "NL" mark in the mockup
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-19-logo-badge.md
+
+- `dev-docs/mockup/logo-badge.svg`: the dove and open book from the church's old logo, traced to a vector, in a gold circle (owner's choice of logo concept C).
+- Header and footer of `en.html`, `ru.html`, `uk.html` show the badge instead of the "NL" placeholder; both church names stay as text.
+- The previous version is tagged `mockup-before-logo` on GitHub for rollback. `DESIGN.md` "Open: logo" updated; the pastor has not approved the logo yet.
