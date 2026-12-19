@@ -141,3 +141,4 @@ Then check by hand on a real phone in all three languages, as `CLAUDE.md` requir
 - Files touched: `dev-docs/mockup/en.html`, `dev-docs/mockup/ru.html`, `dev-docs/mockup/uk.html`, `dev-docs/mockup/style.css`, `scripts/nbsp.mjs` (new), `scripts/index.md` (new), `index.md`, `DESIGN.md`, `dev-docs/plans/2026-12-19-mockup-polish.md`, `dev-docs/plans/index.md`, `log.md`.
 - Verified locally: HTML parsing on all three pages, structural DOM parity across EN/RU/UK, CSS syntax and brace/declaration validation, `node scripts/nbsp.mjs --check` idempotence, and wiki `index.md` link checks.
 - Follow-ups: re-run the headless Chrome + axe audit at 320–1440 px with Bootstrap and web fonts loaded (not available offline during this run) and check by hand on a real phone in EN, RU and UK.
+- The separate About pages (`en-about.html`, `ru-about.html`, `uk-about.html`) arrived on `main` after the audit and still need their own review.

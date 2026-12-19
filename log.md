@@ -139,6 +139,15 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 - Section 05 of `en.html`, `ru.html`, `uk.html` titled "Christianity" / «Христианство» / «Християнство» (was a placeholder); new menu item after "About us" links to it (owner chose the menu over a hero button).
 - `style.css`: tighter menu spacing from 1200 to 1399 px so the six-item Russian menu fits one line. `DESIGN.md` updated.
 
+## [2026-12-19] add | About page in the mockup (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/plans/2026-12-19-about-page.md
+
+- `dev-docs/mockup/en-about.html`, `ru-about.html`, `uk-about.html`: who we are, our people, our pastor, core values, Sunday times; texts from the old site's about pages (UK translated by the agent). The pastor's personal email is left out until he agrees.
+- Menu "About us" and a new link in home section 03 open the About page of the same language.
+- `dev-docs/mockup/img/`: three photos from the old about page (building, congregation with children, pastor).
+- Decision: the owner approved publishing these three photos, which the old site already shows. The general photo consent rule is still open for the pastor.
+
 ## [2026-12-19] plan | Polish the option C mockup
 
 By: Claude (claude-opus-5-5) for a team member · Plan: dev-docs/plans/2026-12-19-mockup-polish.md
