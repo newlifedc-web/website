@@ -147,3 +147,19 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 - Menu "About us" and a new link in home section 03 open the About page of the same language.
 - `dev-docs/mockup/img/`: three photos from the old about page (building, congregation with children, pastor).
 - Decision: the owner approved publishing these three photos, which the old site already shows. The general photo consent rule is still open for the pastor.
+
+## [2026-12-19] plan | Polish the option C mockup
+
+By: Claude (claude-opus-5-5) for a team member · Plan: dev-docs/plans/2026-12-19-mockup-polish.md
+
+- Audit of the option C mockup in EN, RU and UK at 320–1440 px. Stacked buttons have different widths (hero, sermon, contact). The RU header ends 6 px past the content edge at 1200–1399 px and takes three rows at 320 px (UK too). RU and UK have short words hanging at line ends. Faith-card links are out of line. Two text colours and some focus rings fail AA.
+- Fixes are listed by area with file and selector; nothing is implemented yet.
+
+## [2026-12-19] implement | Polish the option C mockup
+
+By: Gemini 4 Neon (gemini-4-neon-xhigh) for a team member · Plan: dev-docs/plans/2026-12-19-mockup-polish.md
+
+- `dev-docs/mockup/en.html`, `ru.html`, `uk.html`: equal-width stacked button groups (`d-grid` + responsive `d-*-flex` / `d-lg-grid`), wider `col-lg-4 col-xl-3` / `col-lg-8 col-xl-9` rails, neutral menu button `aria-label`, `d-word` month badge for July 2027, `d-flex gap-2` icon-aligned video caption and footer address, footer breakpoint at `lg`, `ms-1` link arrows without trailing underlined space, missing `lang` attributes on RU/UK (and « » moved outside `lang="en"` on UK), `--nl-muted` on the Sunday translation note, and `text-nowrap` on the camp age range.
+- `dev-docs/mockup/style.css`: tightened 1200–1399 px header container gap and deleted dead `.nav-link` inline padding, added 320–359 px compact header and event-row rules, aligned second header row and footer social icons, bumped phone `scroll-padding-top` to `8.5rem`, aligned `.section-rule::before` with `--bs-gutter-y`, removed unused `.section-title.placeholder`, switched timetable to `auto 1fr`, kept `.event-date .d` line-height at `calc(1.45rem * 1.05)` so `.d-word` matches the 56 px numeric badge height, aligned faith-card links with flex column, added `text-wrap: balance`/`pretty`, changed contact gradient to `180deg`, and fixed WCAG AA contrast (navy section numbers on cream, navy/white focus rings including `.sunday-card` as light).
+- `scripts/nbsp.mjs`, `scripts/index.md`, `index.md`: added reusable zero-dependency `&nbsp;` typography script and ran it across EN, RU and UK (short words, «Новая&nbsp;жизнь», Sterling/Virginia, middle-dot `" · "` separators bound to the preceding word, em-dashes, and EN event details; left «Жемчужина» 2027 unbound).
+- `DESIGN.md`, `dev-docs/plans/2026-12-19-mockup-polish.md`, `dev-docs/plans/index.md`: documented updated rail columns, button stacking, cream section numbers and focus ring colours; closed the plan with implementation notes.
