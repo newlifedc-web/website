@@ -20,4 +20,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-19 | [Russian church name «Новая жизнь» everywhere](2026-12-19-church-name-ru.md) | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Menu item "About us" links to the About section](2026-12-19-menu-about.md) | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Section 05 "Christianity" and its menu item](2026-12-19-christianity-section.md) | done    | Claude Code (claude-opus-5-5) |
-| 2026-12-19 | [Polish the option C mockup](2026-12-19-mockup-polish.md)                | planned | Claude (claude-opus-5-5)      |
+| 2026-12-19 | [Polish the option C mockup](2026-12-19-mockup-polish.md)                | done    | Claude (claude-opus-5-5), Gemini 4 Neon (gemini-4-neon-xhigh) |

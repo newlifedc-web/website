@@ -1,11 +1,11 @@
 ---
 title: Polish the option C mockup (alignment, line breaks, contrast) in EN, RU and UK
-status: planned # planned | in-progress | done | abandoned
+status: done # planned | in-progress | done | abandoned
 requested_by: a team member
 created_by: Claude (claude-opus-5-5)
 created_at: 2026-12-19
-implemented_by:
-completed_at:
+implemented_by: Gemini 4 Neon (gemini-4-neon-xhigh)
+completed_at: 2026-12-19
 ---
 
 # Polish the option C mockup (alignment, line breaks, contrast) in EN, RU and UK
@@ -128,4 +128,16 @@ Then check by hand on a real phone in all three languages, as `CLAUDE.md` requir
 
 ## Implementation notes
 
-_Filled in after implementation._
+- Implemented items 1, 2.1–2.6, 3.1–3.4, 4.1–4.8, 5.1–5.4, 6.1–6.4, 7.1 and 8 across `dev-docs/mockup/en.html`, `ru.html`, `uk.html`, `style.css` and `DESIGN.md`, plus the reusable script `scripts/nbsp.mjs` (indexed in `scripts/index.md` and root `index.md`).
+- Small adjustments from the plan text (and why):
+  - **2.1:** moved `@media (min-width: 1200px) and (max-width: 1399.98px)` below the base `.header-actions` rule so `.header-actions { gap: .5rem; }` is not overridden back to `.75rem` by cascade order.
+  - **3.3:** used `.section-rule > :first-child > :last-child { margin-bottom: 0; }` instead of `.section-rule > .col-lg-3 > :last-child`, because item 3.4 replaces `col-lg-3` with `col-lg-4 col-xl-3`.
+  - **3.4:** placed `@media (min-width: 992px) and (max-width: 1199.98px) { .section-title, .contact h2 { font-size: 1.75rem; } }` after `.contact h2` so `.contact h2`'s base `clamp()` rule does not override it.
+  - **4.3:** set `line-height: calc(1.45rem * 1.05)` on `.event-date .d` so `.d-word` (`font-size: 1.05rem`) keeps the same slot height as the numeric badges (56 px instead of 49 px) at every width.
+  - **5.1 & 5.3:** `scripts/nbsp.mjs` binds `" · "` separators to the preceding word (`&nbsp;· `) in all three languages so wrapped eyebrow, event-detail and banner lines never start with `·`, and binds ` —` to `&nbsp;—` before em-dashes generally in RU and UK (covering `Слове&nbsp;—` / `Слові&nbsp;—` as well as `служения&nbsp;—` / `служіння&nbsp;—`). The script operates on visible text nodes only while `<span class="text-nowrap">` stays in the HTML templates; left «Жемчужина» 2027 unbound as requested.
+  - **6.1:** replaced Bootstrap's `text-secondary` with `.sunday-note { color: var(--nl-muted); }`.
+  - **6.3:** added `.navbar-toggler:focus-visible` and `.on-navy button:focus-visible` so the mobile menu button on the navy header gets a white focus ring (not navy-on-navy) without Bootstrap's grey box-shadow, and updated `--bs-focus-ring-color` to navy (`rgba(31, 58, 95, .5)`).
+- Skipped (out of scope / team decisions): sticky header height on phones, Ukrainian draft banner length, loading Lora 400 (item 7.2), 44 px text links, copy wording, and the faith section title.
+- Files touched: `dev-docs/mockup/en.html`, `dev-docs/mockup/ru.html`, `dev-docs/mockup/uk.html`, `dev-docs/mockup/style.css`, `scripts/nbsp.mjs` (new), `scripts/index.md` (new), `index.md`, `DESIGN.md`, `dev-docs/plans/2026-12-19-mockup-polish.md`, `dev-docs/plans/index.md`, `log.md`.
+- Verified locally: HTML parsing on all three pages, structural DOM parity across EN/RU/UK, CSS syntax and brace/declaration validation, `node scripts/nbsp.mjs --check` idempotence, and wiki `index.md` link checks.
+- Follow-ups: re-run the headless Chrome + axe audit at 320–1440 px with Bootstrap and web fonts loaded (not available offline during this run) and check by hand on a real phone in EN, RU and UK.

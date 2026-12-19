@@ -20,21 +20,24 @@
   --bs-link-color-rgb: 31, 58, 95;
   --bs-link-hover-color: var(--nl-teal);
   --bs-link-hover-color-rgb: 46, 125, 122;
-  --bs-focus-ring-color: rgba(201, 162, 39, .6);
+  --bs-focus-ring-color: rgba(31, 58, 95, .5);
 }
 
-/* The sticky header is ~66 px (two rows on phones): keep anchored headings visible */
-html { scroll-padding-top: 7rem; }
+/* Keep anchored headings below the sticky header (118 px two-row below 1200 px, 61 px single-row from 1200 px) */
+html { scroll-padding-top: 8.5rem; }
 @media (min-width: 1200px) { html { scroll-padding-top: 5rem; } }
 
 body { background: #fff; }
 h1, h2, h3 { font-family: var(--nl-display); font-weight: 600; color: var(--nl-navy); }
+h1, h2, h3, .timetable .what, .hero .eyebrow, .event-row p { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
-/* One visible focus ring for every interactive element */
-a:focus-visible, button:focus-visible, .btn:focus-visible {
-  outline: 3px solid var(--nl-gold); outline-offset: 2px; box-shadow: none;
+/* One visible focus ring for every interactive element: navy on light, white on navy */
+a:focus-visible, button:focus-visible, .btn:focus-visible, .navbar-toggler:focus-visible {
+  outline: 3px solid var(--nl-navy); outline-offset: 2px; box-shadow: none;
 }
-.on-navy a:focus-visible, .on-navy .btn:focus-visible { outline-color: #fff; }
+.on-navy a:focus-visible, .on-navy button:focus-visible, .on-navy .btn:focus-visible { outline-color: #fff; }
+.sunday-card a:focus-visible, .sunday-card button:focus-visible, .sunday-card .btn:focus-visible { outline-color: var(--nl-navy); }
 
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 2000; }
 .skip-link:focus { left: 8px; }
@@ -88,10 +91,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .brand-name { display: block; font-family: var(--nl-display); font-weight: 600; font-size: 1.1rem; color: #fff; white-space: nowrap; }
 @media (max-width: 420px) { .brand-name { font-size: 1rem; } .brand-mark { width: 40px; height: 40px; font-size: 16px; } }
 .brand-sub { display: block; font-size: .78rem; color: rgba(255,255,255,.75); }
-.site-header .nav-link { color: rgba(255,255,255,.9); font-weight: 500; white-space: nowrap; }
-@media (min-width: 1200px) { .site-header .container { flex-wrap: nowrap !important; } .site-header .nav-link { padding-inline: .5rem; } }
-/* Six menu items + language switch + Give fit one line from 1200 px only with tighter spacing (Russian is the longest) */
-@media (min-width: 1200px) and (max-width: 1399.98px) { .site-header .navbar-nav { --bs-navbar-nav-link-padding-x: .25rem; } .header-actions { gap: .5rem; } }
+.site-header .nav-link { color: rgba(255,255,255,.9); font-weight: 500; white-space: nowrap; padding-block: .625rem; }
 .site-header .nav-link:hover, .site-header .nav-link:focus-visible { color: #fff; }
 .header-actions { display: flex; align-items: center; gap: .75rem; }
 .lang-switch { display: flex; flex-wrap: nowrap; align-items: center; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
@@ -103,26 +103,43 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .lang-switch a:hover { color: #fff; }
 .lang-switch a[aria-current="page"] { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .site-header .navbar-toggler { border-color: rgba(255,255,255,.4); min-width: 44px; min-height: 44px; }
+.site-header .navbar-toggler:focus:not(:focus-visible) { box-shadow: none; }
+@media (min-width: 1200px) { .site-header .container { flex-wrap: nowrap !important; } }
+/* Six menu items + language switch + Give fit one line from 1200 px only with tighter spacing (Russian is the longest) */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-header .container { column-gap: .75rem; }
+  .site-header .navbar-nav { --bs-navbar-nav-link-padding-x: .25rem; }
+  .header-actions { gap: .5rem; }
+}
 /* Below 1200 px the Russian menu does not fit on one line: brand + menu button on
    row 1, language and Give on row 2, always visible without opening the menu */
 @media (max-width: 1199.98px) {
-  .header-actions { order: 3; width: 100%; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.12); padding-top: .25rem; }
+  .header-actions { order: 3; width: 100%; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.12); padding-top: .5rem; }
+  .lang-switch { margin-left: -12px; }
   .site-header .navbar-collapse { order: 4; }
+}
+@media (max-width: 359.98px) {
+  .brand-name { font-size: .95rem; }
+  .site-header .navbar-toggler { padding-inline: .5rem; }
+  .site-header .container { column-gap: .5rem; }
+  .header-actions { gap: .5rem; }
+  .header-actions .btn { --bs-btn-padding-x: .8rem; }
 }
 
 /* Sections: hairline rule, number, rail title, wide column */
 .section { padding-block: 3.5rem; }
 .section-cream { background: var(--nl-cream); }
-/* The rule sits on a Bootstrap .row, so inset it by half a gutter to line up with the text */
+/* The rule sits on a Bootstrap .row, so offset by gutter-y and inset by half a gutter-x */
 .section-rule { position: relative; padding-top: 1.75rem; --nl-rule: var(--nl-navy); }
 .section-rule::before {
-  content: ""; position: absolute; top: 0;
+  content: ""; position: absolute; top: var(--bs-gutter-y);
   left: calc(var(--bs-gutter-x) * .5); right: calc(var(--bs-gutter-x) * .5);
   border-top: 1px solid var(--nl-rule);
 }
+.section-rule > :first-child > :last-child { margin-bottom: 0; }
 .section-num { font-family: var(--nl-display); font-size: .95rem; color: var(--nl-teal); margin-bottom: .35rem; }
+.section-cream .section-num { color: var(--nl-navy); }
 .section-title { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.15; margin-bottom: .75rem; }
-.section-title.placeholder { color: var(--nl-muted); }
 .rail-lead { color: var(--nl-muted); }
 .sample-tag {
   display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--nl-muted);
@@ -147,13 +164,14 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .sunday-card { background: #fff; color: var(--nl-ink); border-radius: .75rem; overflow: hidden; }
 .sunday-card h2 { font-size: 1.4rem; margin: 0; padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--nl-navy); }
 .timetable { list-style: none; margin: 0; padding: .5rem 1.5rem; }
-.timetable li { display: grid; grid-template-columns: 8.5rem 1fr; align-items: baseline; gap: 1rem; padding: .8rem 0; }
+.timetable li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 1.25rem; padding: .8rem 0; }
 .timetable li + li { border-top: 1px solid var(--nl-line); }
 .timetable .time { font-family: var(--nl-display); font-weight: 700; font-size: 2rem; color: var(--nl-navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .timetable .time small { font-family: var(--bs-body-font-family); font-size: .85rem; font-weight: 500; color: var(--nl-muted); margin-left: .3rem; }
 .timetable .what { font-weight: 500; }
 .sunday-place { background: var(--nl-cream); padding: 1.5rem; height: 100%; }
-@media (max-width: 420px) { .timetable li { grid-template-columns: 6.5rem 1fr; } .timetable .time { font-size: 1.6rem; } }
+.sunday-note { color: var(--nl-muted); }
+@media (max-width: 420px) { .timetable .time { font-size: 1.6rem; } }
 
 /* Video */
 .video-caption { font-size: .85rem; color: var(--nl-muted); }
@@ -162,6 +180,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 /* Events list */
 .event-list { background: #fff; border: 1px solid var(--nl-line); border-radius: .75rem; overflow: hidden; }
 .event-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; color: inherit; text-decoration: none; }
+@media (max-width: 359.98px) { .event-row { padding-inline: 1rem; gap: .75rem; } }
 .event-row + .event-row { border-top: 1px solid var(--nl-line); }
 .event-row:hover { background: #fbfaf7; }
 .event-row h3 { font-size: 1.15rem; margin: 0 0 .15rem; }
@@ -171,7 +190,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   width: 56px; flex: none; text-align: center; border-radius: .4rem;
   background: var(--nl-navy); color: #fff; padding: .45rem 0; line-height: 1.05;
 }
-.event-date .d { font-family: var(--nl-display); font-size: 1.45rem; font-weight: 700; display: block; }
+.event-date .d { font-family: var(--nl-display); font-size: 1.45rem; font-weight: 700; display: block; line-height: calc(1.45rem * 1.05); }
+/* Keep the numeric slot height on month words ("Jul"/"июл"/"лип") so all badges match */
+.event-date .d-word { font-size: 1.05rem; }
 .event-date .m { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
 
 /* About */
@@ -191,8 +212,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .ministry > div:last-child, .event-row > div:nth-child(2) { min-width: 0; overflow-wrap: break-word; }
 
 /* Faith cards */
-.faith-card { background: var(--nl-cream); border-left: 4px solid var(--nl-teal); border-radius: 0 .75rem .75rem 0; padding: 1.5rem 1.6rem; height: 100%; }
+.faith-card { display: flex; flex-direction: column; background: var(--nl-cream); border-left: 4px solid var(--nl-teal); border-radius: 0 .75rem .75rem 0; padding: 1.5rem 1.6rem; height: 100%; }
 .faith-card h3 { font-size: 1.5rem; }
+.faith-card .text-link { margin-top: auto; align-self: flex-start; }
 
 /* Help list */
 .help-list { list-style: none; margin: 0; padding: 0; }
@@ -201,15 +223,17 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .help-list i { color: var(--nl-navy); }
 
 /* Contact band (navy) */
-.contact { color: #fff; background: linear-gradient(170deg, var(--nl-navy) 0%, var(--nl-navy-dark) 80%); padding-block: 3rem; }
+.contact { color: #fff; background: linear-gradient(180deg, var(--nl-navy) 0%, var(--nl-navy-dark) 80%); padding-block: 3rem; }
 .contact .section-rule { --nl-rule: rgba(255,255,255,.25); }
 .contact h2 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.1rem); }
 .contact .lead-light { color: rgba(255,255,255,.88); font-size: 1.15rem; }
+@media (min-width: 992px) and (max-width: 1199.98px) { .section-title, .contact h2 { font-size: 1.75rem; } }
 
 /* Footer */
 .site-footer { background: var(--nl-navy-dark); color: rgba(255,255,255,.85); }
 .site-footer .footer-inner { border-top: 1px solid rgba(255,255,255,.15); }
 .site-footer .brand-name { font-size: 1rem; }
-.social { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.social { display: flex; gap: .25rem; list-style: none; margin: 0 0 0 -12px; padding: 0; }
+@media (min-width: 992px) { .social { margin-left: 0; margin-right: -12px; } }
 .social a { display: inline-grid; place-items: center; width: 44px; height: 44px; color: #fff; font-size: 1.15rem; border-radius: .4rem; }
 .social a:hover { background: rgba(255,255,255,.1); }
