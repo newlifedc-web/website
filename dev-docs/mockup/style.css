@@ -142,6 +142,22 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .hero .mission { color: rgba(255,255,255,.9); font-size: 1.1rem; line-height: 1.65; }
 .hero h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.1; }
 .hero h1 .second { display: block; color: #c4cfdd; }
+/* Inner page hero (About page): same navy band, shorter, no timetable card */
+.page-hero { padding-bottom: 3rem; }
+.page-hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.page-lead { color: #c4cfdd; font-family: var(--nl-display); font-size: clamp(1.15rem, 2vw, 1.4rem); }
+/* Running text on inner pages: comfortable line length */
+.prose { font-size: 1.075rem; line-height: 1.75; }
+.prose p { max-width: 46rem; }
+.prose p:last-child { margin-bottom: 0; }
+/* Core values: numbered hairline rows, two columns from md */
+.values-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2rem; }
+@media (min-width: 768px) { .values-list { grid-template-columns: 1fr 1fr; } }
+.values-list li { display: flex; align-items: baseline; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--nl-line); font-weight: 500; font-size: 1.05rem; }
+/* About page photos: rounded, full column width; the portrait is capped so it does not tower over the text */
+.about-photo { display: block; width: 100%; height: auto; border-radius: .75rem; box-shadow: 0 .5rem 1.5rem rgba(20,39,64,.12); }
+.about-photo-portrait { max-width: 18rem; }
+.value-num { font-family: var(--nl-display); color: var(--nl-teal); min-width: 1.6rem; }
 
 /* Sunday timetable card */
 .sunday-card { background: #fff; color: var(--nl-ink); border-radius: .75rem; overflow: hidden; }
