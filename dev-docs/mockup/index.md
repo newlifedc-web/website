@@ -38,6 +38,18 @@ Static home page, About page, event pages and ministry pages mockup in design op
 - [ru-welcome.html](ru-welcome.html) — Russian: weekly schedule, first Sunday, life together, questions (draft answers)
 - [uk-welcome.html](uk-welcome.html) — Ukrainian (AI draft): weekly schedule, first Sunday, life together, questions (draft answers)
 
+### Articles about Christianity
+
+- [en-article-why-god.html](en-article-why-god.html) — English: Why God?
+- [ru-article-why-god.html](ru-article-why-god.html) — Russian: Why God?
+- [uk-article-why-god.html](uk-article-why-god.html) — Ukrainian (AI draft): Why God?
+- [en-article-why-bible.html](en-article-why-bible.html) — English: Why the Bible?
+- [ru-article-why-bible.html](ru-article-why-bible.html) — Russian: Why the Bible?
+- [uk-article-why-bible.html](uk-article-why-bible.html) — Ukrainian (AI draft): Why the Bible?
+- [en-article-why-jesus.html](en-article-why-jesus.html) — English: Why Jesus?
+- [ru-article-why-jesus.html](ru-article-why-jesus.html) — Russian: Why Jesus?
+- [uk-article-why-jesus.html](uk-article-why-jesus.html) — Ukrainian (AI draft): Why Jesus?
+
 ### Ministry pages
 
 - [en-ministry-fortress.html](en-ministry-fortress.html) — English: youth ministry "Fortress"

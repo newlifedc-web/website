@@ -180,3 +180,10 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 
 - `dev-docs/mockup/<lang>-welcome.html`: the usual week (facts from the owner), the first Sunday, life together, frequent questions (draft answers by the agent, marked so).
 - The gold "I'm new here" button on the home pages opens this page.
+
+## [2026-12-25] add | Christianity carousel and three articles (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-christianity-carousel.md
+
+- Home section 05 is a looping carousel with arrows: Why God?, Why the Bible?, Why Jesus?
+- `dev-docs/mockup/<lang>-article-<slug>.html`: articles copied exactly from the old site (EN, RU); UK is an agent draft.

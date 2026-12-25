@@ -25,3 +25,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-25 | [Full Camp Pearl page with photo gallery in the mockup](2026-12-25-camp-pearl-page.md) | done    | Claude Code (claude-opus-5-6) |
 | 2026-12-25 | [Ministry pages and the new Ministries section in the mockup](2026-12-25-ministry-pages.md) | done    | Claude Code (claude-opus-5-6) |
 | 2026-12-25 | ["I'm new here" page with the weekly schedule in the mockup](2026-12-25-welcome-page.md) | done    | Claude Code (claude-opus-5-6) |
+| 2026-12-25 | [Christianity carousel and three articles in the mockup](2026-12-25-christianity-carousel.md) | done    | Claude Code (claude-opus-5-6) |
