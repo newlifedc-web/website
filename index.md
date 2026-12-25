@@ -6,6 +6,7 @@ Website of New Life Church (Церковь «Новая жизнь»), `newlifed
 
 - [dev-docs/](dev-docs/index.md) — implementation plans and other working documents for developers
 - [docs/](docs/index.md) — technical docs: architecture decision records
+- [scripts/](scripts/index.md) — zero-dependency repo scripts (non-breaking space pass)
 
 ## Files
 

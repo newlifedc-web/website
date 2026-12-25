@@ -194,3 +194,11 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 
 - The agent's draft list is replaced with the ten kinds of help from the old site; UK is an agent draft.
 - Two sections of the draft stay at the end at the owner's request. The old request form is not moved: the site has no server.
+
+## [2026-12-25] change | Mockup polish of pull request 3 applied to all pages (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-apply-mockup-polish.md
+
+- Alignment, line breaks, contrast and language marks from pull request 3 are on all 45 mockup pages; the pull request itself is not merged because it conflicts with newer pages.
+- Decision (owner): the focus ring is navy on light backgrounds and white on navy, no longer gold; `DESIGN.md` updated.
+- New `scripts/nbsp.mjs` from the pull request: binds short RU/UK words with non-breaking spaces; it now covers every mockup page.

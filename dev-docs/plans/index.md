@@ -27,3 +27,5 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-25 | ["I'm new here" page with the weekly schedule in the mockup](2026-12-25-welcome-page.md) | done    | Claude Code (claude-opus-5-6) |
 | 2026-12-25 | [Christianity carousel and three articles in the mockup](2026-12-25-christianity-carousel.md) | done    | Claude Code (claude-opus-5-6) |
 | 2026-12-25 | [Helping Hands page with the original text from the old site](2026-12-25-helping-hands-original.md) | done    | Claude Code (claude-opus-5-6) |
+| 2026-12-19 | [Polish the option C mockup (pull request 3)](2026-12-19-mockup-polish.md) | done    | Claude (claude-opus-5-5), Gemini 4 Neon (gemini-4-neon-xhigh) |
+| 2026-12-25 | [Apply the polish of pull request 3 to all mockup pages](2026-12-25-apply-mockup-polish.md) | done    | Claude Code (claude-opus-5-6) |
