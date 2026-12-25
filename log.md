@@ -156,3 +156,11 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 - `dev-docs/mockup/<lang>-event-<slug>.html`: a page per event with facts, the supplied text and the picture.
 - `dev-docs/mockup/img/`: two posters and a photo from the announcement slides.
 - Decision: the owner approved publishing the men's meeting photo (recognisable adults in a private home). The general photo consent rule is still open for the pastor.
+
+## [2026-12-25] add | Full Camp Pearl page with photo gallery (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-camp-pearl-page.md
+
+- `dev-docs/mockup/<lang>-event-camp-pearl.html`: banner, gallery of 39 photos with a large view, and the "Register" button to the church's Google Form instead of the old page.
+- `dev-docs/mockup/img/camp-pearl/`: the photos and thumbnails.
+- Decision: the owner confirmed that consent for publishing the children's photos exists.

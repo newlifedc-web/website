@@ -2,6 +2,10 @@
 
 Photos and posters for the mockup. The three About page photos were downloaded on 2026-12-19 from the old site's about page (`newlifedc.org/ru/about-us/`), unchanged (811 × 608 and 461 × 499 px). The owner approved publishing all three on 2026-12-19; the general photo consent rule is still open for the pastor.
 
+## Folders
+
+- [camp-pearl/](camp-pearl/index.md) — banner and 39 photos of Camp Pearl 2025
+
 ## Files
 
 - [church-building.jpg](church-building.jpg) — the church building in winter, no people (section "Who we are")
