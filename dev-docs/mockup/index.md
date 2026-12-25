@@ -32,6 +32,12 @@ Static home page, About page, event pages and ministry pages mockup in design op
 - [ru-event-camp-pearl.html](ru-event-camp-pearl.html) — Russian: Camp Pearl, Aug 1–6, 2027
 - [uk-event-camp-pearl.html](uk-event-camp-pearl.html) — Ukrainian (AI draft): Camp Pearl, Aug 1–6, 2027
 
+### "I'm new here" page
+
+- [en-welcome.html](en-welcome.html) — English: weekly schedule, first Sunday, life together, questions (draft answers)
+- [ru-welcome.html](ru-welcome.html) — Russian: weekly schedule, first Sunday, life together, questions (draft answers)
+- [uk-welcome.html](uk-welcome.html) — Ukrainian (AI draft): weekly schedule, first Sunday, life together, questions (draft answers)
+
 ### Ministry pages
 
 - [en-ministry-fortress.html](en-ministry-fortress.html) — English: youth ministry "Fortress"

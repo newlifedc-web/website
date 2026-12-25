@@ -173,3 +173,10 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 - Texts, photos and videos of the first four come from the old site; Helping Hands is a draft written by the agent at the owner's request and is marked so on the page.
 - Leaders' private contacts from the old pages are left out.
 - Decision: the owner confirmed that consent for publishing the ministry photos exists.
+
+## [2026-12-25] add | "I'm new here" page with the weekly schedule (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-welcome-page.md
+
+- `dev-docs/mockup/<lang>-welcome.html`: the usual week (facts from the owner), the first Sunday, life together, frequent questions (draft answers by the agent, marked so).
+- The gold "I'm new here" button on the home pages opens this page.
