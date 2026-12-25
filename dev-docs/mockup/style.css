@@ -229,3 +229,11 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 .social { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .social a { display: inline-grid; place-items: center; width: 44px; height: 44px; color: #fff; font-size: 1.15rem; border-radius: .4rem; }
 .social a:hover { background: rgba(255,255,255,.1); }
+
+/* Event pages: facts as hairline rows; date ranges in the list use a smaller number */
+.event-date .d-range { font-size: 1.05rem; line-height: 1.55; white-space: nowrap; }
+.event-facts { margin: 0 0 2rem; }
+.event-facts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--nl-line); }
+.event-facts dt { color: var(--nl-muted); font-weight: 500; }
+.event-facts dd { margin: 0; font-weight: 500; min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 420px) { .event-facts > div { grid-template-columns: 6.5rem 1fr; } }

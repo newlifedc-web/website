@@ -21,3 +21,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-19 | [Menu item "About us" links to the About section](2026-12-19-menu-about.md) | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Section 05 "Christianity" and its menu item](2026-12-19-christianity-section.md) | done    | Claude Code (claude-opus-5-5) |
 | 2026-12-19 | [Separate "About us" page in the mockup](2026-12-19-about-page.md) | done    | Claude Code (claude-opus-5-5) |
+| 2026-12-25 | [Real events, a self-updating Sunday service and event pages in the mockup](2026-12-25-events-and-event-pages.md) | done    | Claude Code (claude-opus-5-6) |

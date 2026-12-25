@@ -147,3 +147,12 @@ By: Claude Code (claude-opus-5-5) for the church tech team · Plan: dev-docs/pla
 - Menu "About us" and a new link in home section 03 open the About page of the same language.
 - `dev-docs/mockup/img/`: three photos from the old about page (building, congregation with children, pastor).
 - Decision: the owner approved publishing these three photos, which the old site already shows. The general photo consent rule is still open for the pastor.
+
+## [2026-12-25] add | Real events and event pages in the mockup (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-events-and-event-pages.md
+
+- Home pages: next Sunday's service first (date updates by itself), then the pastor's announcements of 2026-12-27 and Camp Pearl; past events disappear. The sample events and "sample dates" notes are gone.
+- `dev-docs/mockup/<lang>-event-<slug>.html`: a page per event with facts, the supplied text and the picture.
+- `dev-docs/mockup/img/`: two posters and a photo from the announcement slides.
+- Decision: the owner approved publishing the men's meeting photo (recognisable adults in a private home). The general photo consent rule is still open for the pastor.

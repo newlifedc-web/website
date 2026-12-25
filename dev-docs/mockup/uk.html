@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="draft-banner" role="note">ЧЕРНЕТКА МАКЕТА для обговорення · дати подій умовні · це не чинний сайт · переклад українською зробив ШІ, його ще має вичитати носій мови</div>
+<div class="draft-banner" role="note">ЧЕРНЕТКА МАКЕТА для обговорення · це не чинний сайт · переклад українською зробив ШІ, його ще має вичитати носій мови</div>
 <a class="skip-link btn btn-white" href="#main">Перейти до змісту</a>
 
 <header class="site-header sticky-top on-navy">
@@ -117,24 +117,32 @@
         <div class="col-lg-3">
           <p class="section-num">02</p>
           <h2 class="section-title" id="h-events">Найближчі події</h2>
-          <p class="mb-3"><span class="sample-tag"><i class="bi bi-calendar3" aria-hidden="true"></i>Дати умовні, для макета</span></p>
-          <a class="text-link" href="#events">Усі події <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="col-lg-9">
           <div class="event-list">
-            <a class="event-row" href="#events">
-              <div class="event-date"><span class="d">13</span><span class="m">груд</span></div>
-              <div><h3>Різдвяна вистава</h3><p>Неділя, 11:00 · головна зала</p></div>
+            <a class="event-row" href="#visit" data-next-sunday>
+              <div class="event-date"><span class="d">нд</span><span class="m">11:00</span></div>
+              <div><h3>Недільне богослужіння</h3><p>Щонеділі, 11:00 · Стерлінг, Вірджинія</p></div>
               <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
             </a>
-            <a class="event-row" href="#events">
-              <div class="event-date"><span class="d">10</span><span class="m">січ</span></div>
-              <div><h3>Сімейна зустріч</h3><p>Після служіння · зала спілкування</p></div>
+            <a class="event-row" href="uk-event-new-year.html" data-until="2026-12-31">
+              <div class="event-date"><span class="d">31</span><span class="m">гру</span></div>
+              <div><h3>Зустріч Нового року</h3><p>Четвер, 21:00</p></div>
               <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
             </a>
-            <a class="event-row" href="#events">
-              <div class="event-date"><span class="d">лип</span><span class="m">2027</span></div>
-              <div><h3>Табір «Жемчужина» 2027</h3><p>Тижневий табір для дітей 7–16 років</p></div>
+            <a class="event-row" href="uk-event-mens-meeting.html" data-until="2027-01-15">
+              <div class="event-date"><span class="d">15</span><span class="m">січ</span></div>
+              <div><h3>Чоловіче зібрання</h3><p>П'ятниця, 18:00</p></div>
+              <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="event-row" href="uk-event-youth-congress.html" data-until="2027-03-13">
+              <div class="event-date"><span class="d d-range">11–13</span><span class="m">бер</span></div>
+              <div><h3>5-й Слов'янський баптистський молодіжний конгрес</h3><p>11–13 березня · Тайлер, Техас</p></div>
+              <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="event-row" href="uk-event-camp-pearl.html" data-until="2027-08-06">
+              <div class="event-date"><span class="d d-range">1–6</span><span class="m">сер</span></div>
+              <div><h3>Табір «Жемчужина» 2027</h3><p>1–6 серпня · для дітей від 7 до 14 років</p></div>
               <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
             </a>
           </div>
@@ -274,6 +282,19 @@
     const nav = document.getElementById('nav');
     if (nav.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(nav).hide();
   }));
+</script>
+<script>
+  // Mockup only: next Sunday's date and hiding past events. The real site does this at build time (scheduled rebuild).
+  (() => {
+    const months = ["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"];
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const sunday = new Date(today + 'T12:00:00Z');
+    sunday.setUTCDate(sunday.getUTCDate() + (7 - sunday.getUTCDay()) % 7); // today counts when it is Sunday
+    const row = document.querySelector('[data-next-sunday]');
+    row.querySelector('.d').textContent = sunday.getUTCDate();
+    row.querySelector('.m').textContent = months[sunday.getUTCMonth()];
+    document.querySelectorAll('[data-until]').forEach((el) => { if (el.dataset.until < today) el.remove(); });
+  })();
 </script>
 </body>
 </html>
