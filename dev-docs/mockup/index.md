@@ -1,6 +1,6 @@
 # dev-docs/mockup/
 
-Static home page, About page and event pages mockup in design option C "Bulletin" (since 2026-12-19; Bootstrap 5.3 from a CDN), not yet approved by the pastor. Events are real (announcements of 2026-12-27 and the old site). Public on GitHub Pages for group review, with a draft banner and `noindex` on every page. Open the HTML files in a browser; internet is needed for fonts, Bootstrap and the YouTube embed.
+Static home page, About page, event pages and ministry pages mockup in design option C "Bulletin" (since 2026-12-19; Bootstrap 5.3 from a CDN), not yet approved by the pastor. Events are real (announcements of 2026-12-27 and the old site). Public on GitHub Pages for group review, with a draft banner and `noindex` on every page. Open the HTML files in a browser; internet is needed for fonts, Bootstrap and the YouTube embed.
 
 ## Folders
 
@@ -31,3 +31,21 @@ Static home page, About page and event pages mockup in design option C "Bulletin
 - [en-event-camp-pearl.html](en-event-camp-pearl.html) — English: Camp Pearl, Aug 1–6, 2027
 - [ru-event-camp-pearl.html](ru-event-camp-pearl.html) — Russian: Camp Pearl, Aug 1–6, 2027
 - [uk-event-camp-pearl.html](uk-event-camp-pearl.html) — Ukrainian (AI draft): Camp Pearl, Aug 1–6, 2027
+
+### Ministry pages
+
+- [en-ministry-fortress.html](en-ministry-fortress.html) — English: youth ministry "Fortress"
+- [ru-ministry-fortress.html](ru-ministry-fortress.html) — Russian: youth ministry "Fortress"
+- [uk-ministry-fortress.html](uk-ministry-fortress.html) — Ukrainian (AI draft): youth ministry "Fortress"
+- [en-ministry-sunday-school.html](en-ministry-sunday-school.html) — English: Sunday school groups, times and rooms
+- [ru-ministry-sunday-school.html](ru-ministry-sunday-school.html) — Russian: Sunday school groups, times and rooms
+- [uk-ministry-sunday-school.html](uk-ministry-sunday-school.html) — Ukrainian (AI draft): Sunday school groups, times and rooms
+- [en-ministry-family-gatherings.html](en-ministry-family-gatherings.html) — English: gatherings for married couples
+- [ru-ministry-family-gatherings.html](ru-ministry-family-gatherings.html) — Russian: gatherings for married couples
+- [uk-ministry-family-gatherings.html](uk-ministry-family-gatherings.html) — Ukrainian (AI draft): gatherings for married couples
+- [en-ministry-musicals.html](en-ministry-musicals.html) — English: holiday musicals with four videos
+- [ru-ministry-musicals.html](ru-ministry-musicals.html) — Russian: holiday musicals with four videos
+- [uk-ministry-musicals.html](uk-ministry-musicals.html) — Ukrainian (AI draft): holiday musicals with four videos
+- [en-ministry-helping-hands.html](en-ministry-helping-hands.html) — English: Helping Hands (draft text by the agent, to be approved by the pastor)
+- [ru-ministry-helping-hands.html](ru-ministry-helping-hands.html) — Russian: Helping Hands (draft text by the agent, to be approved by the pastor)
+- [uk-ministry-helping-hands.html](uk-ministry-helping-hands.html) — Ukrainian (AI draft): Helping Hands (draft text by the agent, to be approved by the pastor)

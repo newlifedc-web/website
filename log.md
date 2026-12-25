@@ -164,3 +164,12 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 - `dev-docs/mockup/<lang>-event-camp-pearl.html`: banner, gallery of 39 photos with a large view, and the "Register" button to the church's Google Form instead of the old page.
 - `dev-docs/mockup/img/camp-pearl/`: the photos and thumbnails.
 - Decision: the owner confirmed that consent for publishing the children's photos exists.
+
+## [2026-12-25] add | Ministry pages and the new Ministries section (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-ministry-pages.md
+
+- Home section 04 lists the owner's five ministries: Fortress, Sunday school, Family gatherings, Holiday musicals, Helping Hands. Each card opens `dev-docs/mockup/<lang>-ministry-<slug>.html`.
+- Texts, photos and videos of the first four come from the old site; Helping Hands is a draft written by the agent at the owner's request and is marked so on the page.
+- Leaders' private contacts from the old pages are left out.
+- Decision: the owner confirmed that consent for publishing the ministry photos exists.

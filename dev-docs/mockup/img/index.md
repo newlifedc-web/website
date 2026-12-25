@@ -4,6 +4,7 @@ Photos and posters for the mockup. The three About page photos were downloaded o
 
 ## Folders
 
+- [ministries/](ministries/index.md) — photos for the ministry pages
 - [camp-pearl/](camp-pearl/index.md) — banner and 39 photos of Camp Pearl 2025
 
 ## Files
