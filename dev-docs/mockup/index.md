@@ -64,6 +64,6 @@ Static home page, About page, event pages and ministry pages mockup in design op
 - [en-ministry-musicals.html](en-ministry-musicals.html) — English: holiday musicals with four videos
 - [ru-ministry-musicals.html](ru-ministry-musicals.html) — Russian: holiday musicals with four videos
 - [uk-ministry-musicals.html](uk-ministry-musicals.html) — Ukrainian (AI draft): holiday musicals with four videos
-- [en-ministry-helping-hands.html](en-ministry-helping-hands.html) — English: Helping Hands (draft text by the agent, to be approved by the pastor)
-- [ru-ministry-helping-hands.html](ru-ministry-helping-hands.html) — Russian: Helping Hands (draft text by the agent, to be approved by the pastor)
-- [uk-ministry-helping-hands.html](uk-ministry-helping-hands.html) — Ukrainian (AI draft): Helping Hands (draft text by the agent, to be approved by the pastor)
+- [en-ministry-helping-hands.html](en-ministry-helping-hands.html) — English: Helping Hands (list of help from the old site)
+- [ru-ministry-helping-hands.html](ru-ministry-helping-hands.html) — Russian: Helping Hands (list of help from the old site)
+- [uk-ministry-helping-hands.html](uk-ministry-helping-hands.html) — Ukrainian (AI draft): Helping Hands (list of help from the old site)

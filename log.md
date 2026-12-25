@@ -187,3 +187,10 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 
 - Home section 05 is a looping carousel with arrows: Why God?, Why the Bible?, Why Jesus?
 - `dev-docs/mockup/<lang>-article-<slug>.html`: articles copied exactly from the old site (EN, RU); UK is an agent draft.
+
+## [2026-12-25] change | Helping Hands page uses the church's own list (EN, RU, UK)
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-25-helping-hands-original.md
+
+- The agent's draft list is replaced with the ten kinds of help from the old site; UK is an agent draft.
+- Two sections of the draft stay at the end at the owner's request. The old request form is not moved: the site has no server.
