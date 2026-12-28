@@ -2,6 +2,7 @@
 title: "New Year's Eve celebration"
 date: 2026-12-31
 time: "21:00"
+place: New Life Church, 46611 Jefferson Drive, Sterling, VA 20165
 image: "../../../assets/events/new-year.jpg"
 imageAlt: "New Year poster in Russian: December 31 at 9 pm"
 bodyLang: ru

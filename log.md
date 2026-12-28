@@ -234,3 +234,9 @@ By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-
 - `src/pages/`, `src/components/`: about, welcome, ministry and article pages; full home page and menu.
 - `src/assets/`: the photos of the mockup, already approved by the owner for publishing.
 - Ukrainian stays in the mockup until the team decides.
+
+## [2026-12-28] content | Place of the New Year's Eve celebration
+
+By: Claude Code (claude-opus-5-6) for the owner
+
+- `src/content/events/{en,ru}/new-year.md`: the celebration is at the church's address (confirmed by the owner).
