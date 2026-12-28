@@ -1,0 +1,60 @@
+{
+  "name": "newlife-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website of New Life Church (newlifedc.org)",
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "check": "npm run check:types && npm run lint && npm run format:check && npm run lint:md && npm test && npm run index:lint && npm run build",
+    "check:types": "astro check --minimumFailingSeverity warning",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:md": "markdownlint-cli2",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "index:lint": "node scripts/index-lint.mjs",
+    "prepare": "simple-git-hooks || exit 0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,mjs,js,astro}": [
+      "eslint --fix --max-warnings 0 --no-warn-ignored",
+      "prettier --write --ignore-unknown"
+    ],
+    "*.{css,json,yml}": "prettier --write --ignore-unknown",
+    "src/content/**/*.md": "markdownlint-cli2"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "bootstrap": "5.3.9",
+    "bootstrap-icons": "1.13.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@typescript-eslint/parser": "8.77.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-import-x": "4.20.5",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "lint-staged": "17.7.1",
+    "markdownlint-cli2": "0.25.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "simple-git-hooks": "2.14.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

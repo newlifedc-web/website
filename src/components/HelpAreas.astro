@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../i18n';
+import type { IconName } from '../lib/icon-names';
+import Icon from './Icon.astro';
+import InlineText from './InlineText.astro';
+
+interface Props {
+  lang: Lang;
+  areas: { icon: IconName; title?: string; text: string }[];
+}
+
+/** Rows with an icon tile; without titles the text is larger and centred on the tile. */
+const { lang, areas } = Astro.props;
+const plain = areas.every(({ title }) => !title);
+---
+
+<ul class:list={['help-areas', { 'help-plain': plain }]}>
+  {areas.map(({ icon, title, text }) => (
+    <li>
+      <span class="icon-tile">
+        <Icon name={icon} />
+      </span>
+      {title ? (
+        <div>
+          <h3 class="h6 mb-1">
+            <InlineText text={title} lang={lang} />
+          </h3>
+          <p>
+            <InlineText text={text} lang={lang} />
+          </p>
+        </div>
+      ) : (
+        <p>
+          <InlineText text={text} lang={lang} />
+        </p>
+      )}
+    </li>
+  ))}
+</ul>

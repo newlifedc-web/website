@@ -1,0 +1,40 @@
+---
+import Envelope from 'bootstrap-icons/icons/envelope.svg';
+import Heart from 'bootstrap-icons/icons/heart.svg';
+import Telephone from 'bootstrap-icons/icons/telephone.svg';
+import { ui, type Lang } from '../../i18n';
+import { CHURCH } from '../../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = ui(Astro.props.lang);
+---
+
+<section class="contact on-navy" id="contact" aria-labelledby="h-contact">
+  <div class="container">
+    <div class="section-rule row g-4">
+      <div class="col-lg-4 col-xl-3">
+        <h2 id="h-contact">{t.contactTitle}</h2>
+      </div>
+      <div class="col-lg-8 col-xl-9">
+        <p class="lead-light mb-3">{t.contactLead}</p>
+        <div class="d-grid d-md-flex gap-2">
+          <a class="btn btn-white" href={CHURCH.phoneHref}>
+            <Telephone class="icon me-2" aria-hidden="true" />
+            {CHURCH.phoneLabel}
+          </a>
+          <a class="btn btn-ghost-light" href={`mailto:${CHURCH.email}`}>
+            <Envelope class="icon me-2" aria-hidden="true" />
+            {CHURCH.email}
+          </a>
+          <a class="btn btn-gold" href={CHURCH.giveUrl} target="_blank" rel="noopener">
+            <Heart class="icon me-2" aria-hidden="true" />
+            {t.giveOnline}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

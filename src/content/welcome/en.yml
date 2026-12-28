@@ -1,0 +1,80 @@
+title: I’m new here
+lead: 'We will be glad to see you. No registration needed: just come.'
+weekTitle: The usual week
+weekNote: 'Holidays may change the schedule. See [upcoming events](/#events).'
+week:
+  - day: Sunday
+    items:
+      - time: '11:00'
+        what: Sunday service
+        note: Translation into English is available
+      - time: '12:15'
+        what: '[Children’s Sunday school](/ministries/sunday-school/)'
+      - time: '12:45'
+        what: '[Sunday school for youth, adults and senior citizens](/ministries/sunday-school/)'
+      - time: '13:15'
+        what: Lunch together
+  - day: Wednesday
+    items:
+      - time: '19:00'
+        what: Bible lesson
+        note: At the church
+  - day: Thursday
+    items:
+      - time: '19:00'
+        what: Bible lesson
+        note: At the pastor’s home and online. Ask us for the address or the link
+  - day: Friday
+    items:
+      - time: '19:00'
+        what: '[Friday Fortress, youth service](/ministries/fortress/)'
+        note: At the church
+  - day: Twice a month, Sunday
+    items:
+      - time: '15:30'
+        what: '[Family gatherings](/ministries/family-gatherings/)'
+        note: For married couples
+firstSundayTitle: Your first Sunday
+firstSunday:
+  - icon: p-square
+    title: Parking
+    text: There is parking at the church.
+  - icon: clock
+    title: 'The service starts at 11:00 am'
+    text: If you do not speak Russian, ask for the English translation.
+  - icon: balloon-heart
+    title: With children
+    text: 'We have a children’s room and a playground. Sunday school for children starts at 12:15 pm.'
+  - icon: cup-hot
+    title: Stay for lunch
+    text: 'At 1:15 pm we have lunch together. It is the easiest way to get to know each other.'
+lifeTitle: Life together
+life:
+  - icon: tree
+    title: Hiking
+    text: 'We go hiking together. Watch for news on the site and in our [Telegram channel](https://t.me/+YRwPfUfN6uI3OWQx).'
+  - icon: camera-video
+    title: IT and media
+    text: Broadcasts, sound, video and this website. You can learn and help.
+  - icon: music-note-beamed
+    title: '[Holiday musicals](/ministries/musicals/)'
+    text: Christmas and Easter performances with live singing.
+  - icon: sun
+    title: '[Camp Pearl](/events/camp-pearl/)'
+    text: A summer week for children ages 7–14.
+  - icon: hand-thumbs-up
+    title: '[Helping Hands](/ministries/helping-hands/)'
+    text: Help with everyday matters, and a place to help others.
+questionsTitle: Frequent questions
+questionsDraft: true
+questions:
+  - question: Do I need to speak Russian?
+    answer: No. The service is in Russian, with translation into English.
+  - question: What should I wear?
+    answer: Whatever you feel comfortable in.
+  - question: Do I have to give money?
+    answer: No. Guests are not expected to give anything.
+  - question: May I come with children?
+    answer: Yes, of course. There is a children’s room, a playground and Sunday school.
+  - question: Can I watch first?
+    answer: 'Yes. Services are on our [YouTube channel](https://www.youtube.com/channel/UCav9-NDWnoKII_I9-njd7HQ).'

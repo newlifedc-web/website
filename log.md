@@ -202,3 +202,35 @@ By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/pla
 - Alignment, line breaks, contrast and language marks from pull request 3 are on all 45 mockup pages; the pull request itself is not merged because it conflicts with newer pages.
 - Decision (owner): the focus ring is navy on light backgrounds and white on navy, no longer gold; `DESIGN.md` updated.
 - New `scripts/nbsp.mjs` from the pull request: binds short RU/UK words with non-breaking spaces; it now covers every mockup page.
+
+## [2026-12-28] plan | Astro scaffold with quality gates and deploy from CI
+
+By: Claude Code (claude-opus-5-6) for the church tech team · Plan: dev-docs/plans/2026-12-28-astro-scaffold.md
+
+- Stage 2 of the version 1 schedule starts early at the owner's request. Waiting for the owner's approval of the plan.
+
+## [2026-12-28] decision | ADR 0003 accepted; documents of pull request 2 taken over
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-28-astro-scaffold.md
+
+- `docs/adr/0003-bootstrap-theming.md`: accepted by the owner (option B).
+- `dev-docs/reviews/` and the plan `2026-12-16-mockup-review-follow-ups.md` copied from pull request 2, which conflicts with `main`.
+
+## [2026-12-28] implement | Astro base: home page, events, checks, publishing workflow
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-28-astro-scaffold.md
+
+- `src/`: layout, design layer, EN and RU texts, events from Markdown (Camp Pearl in both languages, men's meeting in Russian only).
+- `package.json`, configs, `tests/`, `scripts/index-lint.mjs`: `npm run check` and browser tests with axe.
+- `.github/workflows/site.yml`: checks on every push, publishing from green `main`.
+- Events are added and removed by hand (`hidden: true` or deleting the files), at the owner's request; nothing disappears by date.
+- `scripts/postbuild.mjs`: the mockup is added to the published site at its old address.
+
+## [2026-12-28] implement | Every page of the mockup on the Astro site, EN and RU
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-28-mockup-to-astro.md
+
+- `src/content/`: ministries, articles, about, home, welcome and the Camp Pearl gallery; two more events. Texts copied by script and compared with the mockup word by word.
+- `src/pages/`, `src/components/`: about, welcome, ministry and article pages; full home page and menu.
+- `src/assets/`: the photos of the mockup, already approved by the owner for publishing.
+- Ukrainian stays in the mockup until the team decides.

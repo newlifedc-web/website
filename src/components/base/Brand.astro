@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../../i18n';
+import { withBase } from '../../lib/paths';
+import { CHURCH } from '../../site';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Church mark with both names, the page's language first. */
+const { lang } = Astro.props;
+const names = [
+  { text: CHURCH.nameEn, lang: 'en' },
+  { text: CHURCH.nameRu, lang: 'ru' },
+];
+if (lang === 'ru') names.reverse();
+const [first, second] = names;
+---
+
+<img class="brand-badge" src={withBase('logo-badge.svg')} alt="" width="44" height="44" />
+<span>
+  <span class="brand-name">{first?.text}</span>
+  <span class="brand-sub" lang={second?.lang}>
+    {second?.text}
+  </span>
+</span>

@@ -1,0 +1,57 @@
+---
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import GeoAlt from 'bootstrap-icons/icons/geo-alt.svg';
+import { getHome } from '../content/single-pages';
+import { ui, type Lang } from '../i18n';
+import { clock } from '../lib/dates';
+import { CHURCH } from '../site';
+
+interface Props {
+  lang: Lang;
+  id?: string;
+}
+
+/** Sunday times with the address: on the home and About pages. */
+const { lang, id } = Astro.props;
+const { sundayTitle, sunday, sundayNote } = await getHome(lang);
+const [street, city] = CHURCH.address.split(/(?<=Drive,) /);
+---
+
+<div class="sunday-card shadow" id={id}>
+  <h2>{sundayTitle}</h2>
+  <div class="row g-0">
+    <div class="col-md-7">
+      <ul class="timetable">
+        {sunday.map(({ time, what }) => {
+          const [hour, suffix] = clock(lang, time).split(' ');
+          return (
+            <li>
+              <span class="time">
+                {hour}
+                {suffix && <small>{suffix}</small>}
+              </span>
+              <span class="what">{what}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <div class="col-md-5">
+      <div class="sunday-place">
+        <p class="d-flex gap-2 fw-medium mb-2">
+          <GeoAlt class="icon mt-1" aria-hidden="true" />
+          <span lang="en">
+            {street}
+            <br />
+            {city}
+          </span>
+        </p>
+        <p class="small sunday-note mb-3">{sundayNote}</p>
+        <a class="btn btn-navy" href={CHURCH.mapUrl} target="_blank" rel="noopener">
+          {ui(lang).directions}
+          <ArrowRight class="icon ms-1" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

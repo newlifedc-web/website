@@ -1,0 +1,89 @@
+/* Our tokens on Bootstrap's variables (ADR 0003). Loaded right after Bootstrap's own CSS.
+   This file is also the list of allowed Bootstrap variants: add a variant here before using it.
+   tests/e2e/theme.spec.ts fails if Bootstrap's default blue appears anywhere. */
+:root {
+  --bs-primary: var(--nl-navy);
+  --bs-primary-rgb: var(--nl-navy-rgb);
+  --bs-body-color: var(--nl-ink);
+  --bs-body-color-rgb: var(--nl-ink-rgb);
+  --bs-body-font-family: var(--nl-body);
+  --bs-border-color: var(--nl-line);
+  /* Bootstrap 5.3 colours links from the -rgb variables, so both forms are set */
+  --bs-link-color: var(--nl-navy);
+  --bs-link-color-rgb: var(--nl-navy-rgb);
+  --bs-link-hover-color: var(--nl-teal);
+  --bs-link-hover-color-rgb: var(--nl-teal-rgb);
+  --bs-focus-ring-color: rgba(var(--nl-navy-rgb), 0.5);
+}
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-padding-x: 1.1rem;
+  min-height: 44px;
+}
+
+.btn-navy {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--nl-navy);
+  --bs-btn-border-color: var(--nl-navy);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--nl-navy-dark);
+  --bs-btn-hover-border-color: var(--nl-navy-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--nl-navy-dark);
+  --bs-btn-active-border-color: var(--nl-navy-dark);
+  --bs-btn-focus-shadow-rgb: var(--nl-navy-rgb);
+}
+
+.btn-outline-navy {
+  --bs-btn-color: var(--nl-navy);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--nl-navy);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--nl-navy);
+  --bs-btn-hover-border-color: var(--nl-navy);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--nl-navy-dark);
+  --bs-btn-active-border-color: var(--nl-navy-dark);
+  --bs-btn-focus-shadow-rgb: var(--nl-navy-rgb);
+}
+
+.btn-gold {
+  --bs-btn-color: var(--nl-navy-dark);
+  --bs-btn-bg: var(--nl-gold);
+  --bs-btn-border-color: var(--nl-gold);
+  --bs-btn-hover-color: var(--nl-navy-dark);
+  --bs-btn-hover-bg: var(--nl-gold-hover);
+  --bs-btn-hover-border-color: var(--nl-gold-hover);
+  --bs-btn-active-color: var(--nl-navy-dark);
+  --bs-btn-active-bg: var(--nl-gold-active);
+  --bs-btn-active-border-color: var(--nl-gold-active);
+  --bs-btn-focus-shadow-rgb: var(--nl-gold-rgb);
+}
+
+.btn-ghost-light {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: rgba(255, 255, 255, 0.55);
+  --bs-btn-hover-color: var(--nl-navy-dark);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: var(--nl-navy-dark);
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-border-color: #fff;
+  --bs-btn-focus-shadow-rgb: 255, 255, 255;
+}
+
+.btn-white {
+  --bs-btn-color: var(--nl-navy-dark);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: var(--nl-navy-dark);
+  --bs-btn-hover-bg: var(--nl-cream);
+  --bs-btn-hover-border-color: var(--nl-cream);
+  --bs-btn-active-color: var(--nl-navy-dark);
+  --bs-btn-active-bg: var(--nl-cream);
+  --bs-btn-active-border-color: var(--nl-cream);
+  --bs-btn-focus-shadow-rgb: 255, 255, 255;
+}

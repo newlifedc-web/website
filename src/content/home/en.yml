@@ -1,0 +1,41 @@
+mission:
+  - Reach people.
+  - Teach the Word.
+  - Equip for service.
+  - Invest in eternity.
+sundayTitle: Join us on Sunday
+sunday:
+  - time: '11:00'
+    what: Sunday service
+  - time: '12:15'
+    what: "Children's Sunday school"
+  - time: '12:45'
+    what: Adult Sunday school
+sundayNote: Translation into English is available during the service.
+sermonTitle: "Last Sunday's message"
+sermonText: Missed the service? Watch the latest sermon, or open the full archive on YouTube.
+aboutTitle: About us
+aboutLead: New Life is a Russian-speaking congregation in the Washington, DC area.
+aboutLeadMore: What started as a gathering of seven people has grown into a community passionate about reaching the lost, preaching the gospel, and investing in eternity.
+aboutText: Russians, Ukrainians, Belarusians, Moldovans, Kazakhs and others worship together. Tea and Bible study after every service.
+values:
+  - Love for God
+  - Love for God’s Word
+  - Love for people
+  - Love for discipleship/spiritual growth
+  - Love for ministry
+  - Love for sharing the gospel
+  - Love for excellence
+  - Love for unity
+valuesTitle: Our core values
+visitTitle: Visit us
+ministriesTitle: Find your place
+ministriesText: There is a place for everyone in your family.
+faithTitle: Christianity
+helpTitle: How you can help
+help:
+  - Church work days, a few Saturdays a year
+  - Packing food for “Feed My Hungry Children”
+  - Visiting the elderly
+  - Helping at the annual Food Fest
+  - Assisting at yard sales

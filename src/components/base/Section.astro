@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  /** Two digits, in page order: "01" */
+  number?: string;
+  cream?: boolean;
+}
+
+/** A section: narrow rail with number, title and the "rail" slot; wide column with the content. */
+const { id, title, number, cream = false } = Astro.props;
+---
+
+<section class:list={['section', { 'section-cream': cream }]} id={id} aria-labelledby={`h-${id}`}>
+  <div class="container">
+    <div class="section-rule row g-4">
+      <div class="col-lg-4 col-xl-3">
+        {number && <p class="section-num">{number}</p>}
+        <h2 class="section-title" id={`h-${id}`}>
+          {title}
+        </h2>
+        <slot name="rail" />
+      </div>
+      <div class="col-lg-8 col-xl-9">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

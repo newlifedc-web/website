@@ -1,0 +1,61 @@
+---
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import type { LocalEvent } from '../content/events';
+import type { Lang } from '../i18n';
+import { badge, capitalize, clock, longDate } from '../lib/dates';
+import { localPath } from '../lib/paths';
+import SundayRow from './SundayRow.astro';
+import TranslationNotice from './TranslationNotice.astro';
+
+interface Props {
+  lang: Lang;
+  events: LocalEvent[];
+}
+
+const { lang, events } = Astro.props;
+---
+
+<div class="event-list">
+  <SundayRow lang={lang} />
+  {events.map(({ slug, entry, textLang }) => {
+    const { title, date, endDate, time, summary } = entry.data;
+    const { day, month } = badge(lang, date, endDate);
+    const when = capitalize(
+      [longDate(lang, date, endDate), time && clock(lang, time)].filter(Boolean).join(', '),
+    );
+    return (
+      <a class="event-row" href={localPath(lang, `events/${slug}/`)}>
+        <div class="event-date" aria-hidden="true">
+          <span class:list={['d', { 'd-range': endDate }]}>{day}</span>
+          <span class="m">{month}</span>
+        </div>
+        <div>
+          <h3 lang={textLang}>{title}</h3>
+          <p>
+            {when}
+            {summary && <span lang={textLang}> · {summary}</span>}
+          </p>
+          {textLang !== lang && (
+            <p class="mt-1">
+              <TranslationNotice lang={lang} />
+            </p>
+          )}
+        </div>
+        <ArrowRight class="icon arrow" aria-hidden="true" />
+      </a>
+    );
+  })}
+</div>
+
+<script>
+  import { isLang } from '../i18n';
+  import { badge, nextSunday } from '../lib/dates';
+
+  const row = document.querySelector<HTMLElement>('[data-next-sunday]');
+  const lang = row?.dataset['nextSunday'] ?? '';
+  if (row && isLang(lang)) {
+    const { day, month } = badge(lang, nextSunday());
+    row.querySelector('.d')?.replaceChildren(day);
+    row.querySelector('.m')?.replaceChildren(month);
+  }
+</script>

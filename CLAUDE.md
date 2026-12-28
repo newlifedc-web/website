@@ -30,34 +30,36 @@ Out of scope: Ukrainian and other languages, statistics dashboard, automatic Fac
 | Analytics       | Cloudflare Web Analytics (no cookies)                                             |
 | Hosting / CI    | GitHub Pages, custom domain `newlifedc.org`, deployed by GitHub Actions from `main` |
 | Package manager | npm with `package-lock.json`; Node 24 LTS pinned in `.nvmrc` and `engines`       |
-| Lint / format   | ESLint + `eslint-plugin-astro` + `typescript-eslint`; Prettier + `prettier-plugin-astro`; `markdownlint-cli2` |
+| Lint / format   | ESLint + `eslint-plugin-astro` + `typescript-eslint` + `eslint-plugin-import-x` + `eslint-plugin-jsx-a11y-x`; Prettier + `prettier-plugin-astro`; `markdownlint-cli2` |
 | Tests           | Vitest (unit); Playwright + `@axe-core/playwright` (e2e and accessibility)         |
 
-No database, no PHP, no server code, no CMS. Record every architecture decision as a short ADR in `docs/adr/` (context, decision, consequences); the stack is `docs/adr/0001-stack.md`, hosting and workflow `docs/adr/0002-hosting-workflow-content.md`. Ask before adding any dependency beyond this table.
+No database, no PHP, no server code, no CMS. Record every architecture decision as a short ADR in `docs/adr/` (context, decision, consequences); the stack is `docs/adr/0001-stack.md`, hosting and workflow `docs/adr/0002-hosting-workflow-content.md`, Bootstrap theming `docs/adr/0003-bootstrap-theming.md`. Ask before adding any dependency beyond this table.
 
 ## Architecture
 
 - **One repo, one static site.** No servers, functions or databases. Anything that would need one gets an ADR first.
 - **No secrets in the site.** A static site ships everything to the browser. Deploy tokens live only in the host's and CI's settings. The Cloudflare analytics token and the YouTube embed are public by design.
 - **Content is data:** every Markdown file belongs to a collection with a Zod schema. A page with bad frontmatter fails the build.
-- **Two languages, same structure:** each content entry exists per language with the same slug (`src/content/<collection>/en/<slug>.md` and `.../ru/<slug>.md`). If an entry exists in one language only, the other language shows the original with a notice ("Available only in Russian" / «Доступно только на английском»), via Astro's i18n fallback and one notice component. Never machine-translate.
+- **Two languages, same structure:** each content entry exists per language with the same slug (`src/content/<collection>/en/<slug>.md` and `.../ru/<slug>.md`). If an entry exists in one language only, the other language shows the original with a notice ("Available only in Russian" / «Доступно только на английском»), via `src/lib/translations.ts` and one notice component. Never machine-translate.
 - **Accessibility target:** WCAG 2.2 AA.
 - **Pastor preview:** GitHub Pages publishes only `main`, so there is no preview link per branch. How the pastor sees changes before they go live: TBD (owner), see ADR 0002.
 - **Design layer is protected:** tokens in `src/styles/tokens.css`, base components in `src/components/base/`. Feature work builds on them and doesn't change them; changes to them need the owner's OK.
 - **Open questions are decided with the owner.** For choices like the pastor preview, gallery storage or caching, propose options and record the decision in an ADR; don't settle them unilaterally.
 
 ```
-src/pages/en/, src/pages/ru/   routes per language (thin: layout + content)
-src/content/                   Markdown content by collection and language
+src/pages/[lang]/               one route for every language (thin: layout + content)
+src/content/                   Texts by collection and language (Markdown, page texts in YAML)
 src/content.config.ts          collection loaders and Zod schemas
 src/layouts/                   page layouts (head, header, footer)
 src/components/base/           protected base components (design layer)
 src/components/                feature components (events list, video, gallery…)
 src/i18n/                      UI strings per language and language helpers
-src/styles/tokens.css          design tokens (colours, fonts, spacing)
-src/env.ts                     the only place that reads environment variables (astro:env)
+src/styles/                    design tokens, Bootstrap theme (ADR 0003), base styles
+src/lib/                       helpers: dates, addresses, translations
+src/site.ts                    church facts and the DRAFT switch
 public/                        files served as-is (favicon, robots.txt)
-scripts/                       repo scripts (index lint)
+scripts/                       repo scripts (index lint, non-breaking spaces, post-build)
+.github/workflows/site.yml     checks on every push, publishing from green main
 tests/unit/, tests/e2e/        Vitest and Playwright tests
 docs/adr/                      architecture decision records
 dev-docs/plans/                implementation plans
@@ -85,6 +87,7 @@ index.md, log.md               repo wiki (plus an index.md in every folder)
 
 - **One local command mirrors CI:** `npm run check` runs `astro check` (types and content schemas) → ESLint → Prettier check → markdownlint → Vitest → index lint → `astro build`. Run it before every push.
 - CI runs the same gates on every push. Deploys happen only from a green CI run; a red build never deploys.
+- `astro check` and ESLint cover code; to see a content mistake quickly, run `npx astro sync`.
 - **Tests:** unit tests for helpers (dates, language switching, slugs). End-to-end tests for key flows (home, language switch, events, gallery) with axe checks on main pages, run in CI on every push.
 - **Manual verification:** every UI change is checked in a real browser at desktop and phone width, in **both languages**, and compared with `DESIGN.md` and the mockup, before it is called done. The plan says what was checked.
 - **Dependencies:** a committed lockfile, Node pinned in `.nvmrc`, Dependabot PRs that are reviewed, not merged blindly.
@@ -92,10 +95,11 @@ index.md, log.md               repo wiki (plus an index.md in every folder)
 ### Application patterns
 
 - Pages are thin: they load content with `getCollection()` / `getEntry()` at build time and hand it to components. Collection queries for a domain live in one module (`src/content/<domain>.ts` helpers), not in UI code.
+- Events are added and removed by hand: the site never hides an event by its date. `hidden: true` takes it off the home page and keeps its page; deleting the files removes both.
 - Dates: store ISO dates in frontmatter; format per language with `Intl.DateTimeFormat` in one helper. Times are America/New_York.
 - Every UI string comes from `src/i18n/<lang>.ts`; no hard-coded English or Russian in components.
 - Images go through `astro:assets` (`<Image>` / `<Picture>`): sized, compressed, with `alt` text in the page's language. No layout shift.
-- Missing pages: a `404.astro` per language. External links open with `rel="noopener"`.
+- Missing pages: one `404.astro` in both languages (GitHub Pages serves a single 404 page). External links open with `rel="noopener"`.
 - Accessibility and performance are part of "done": semantic HTML, `lang` on every page and on mixed-language fragments, keyboard navigation, visible focus, no layout shift.
 
 ### Repo hygiene
@@ -119,7 +123,7 @@ Trivial edits (a typo, a one-line fix) can skip the plan but are still logged.
 
 This repo follows Karpathy's LLM Wiki pattern (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), applied to code: agents navigate from maintained catalogs instead of re-scanning the tree. `CLAUDE.md` is the schema; the indexes and the log are the wiki.
 
-**Nested indexes.** Every tracked folder has an `index.md` describing what is on that level. Start at the root `index.md` and drill down. Exclude tool and generated folders (`.git`, dependency folders, build output, caches).
+**Nested indexes.** Every tracked folder has an `index.md` describing what is on that level, except `src/pages/`, the folders inside `src/content/` and `src/assets/`, `public/` and `.github/`, where the file would be published or read as something else (described one level up). Start at the root `index.md` and drill down. Exclude tool and generated folders (`.git`, dependency folders, build output, caches).
 
 ```markdown
 # <folder>/
@@ -156,7 +160,7 @@ Types: `plan`, `implement`, `add`, `remove`, `change`, `docs`, `decision`, `lint
 - changing what a file does → update its one-line summary;
 - every change → append a `log.md` entry.
 
-**Lint.** A script (`npm run index:lint`, part of the check command) verifies that every tracked file and folder appears in its folder's `index.md`, that no index lists missing files, and that the links resolve. Until the script exists, check the indexes by hand.
+**Lint.** A script (`npm run index:lint`, part of the check command) verifies that every tracked file and folder appears in its folder's `index.md`, that no index lists missing files, and that the links resolve.
 
 ## Where things are now
 
@@ -165,7 +169,8 @@ Types: `plan`, `implement`, `add`, `remove`, `change`, `docs`, `decision`, `lint
 | `index.md`          | Root of the repo wiki: start here and follow the nested `index.md` files |
 | `log.md`            | Append-only change log                                                   |
 | `dev-docs/plans/`   | Implementation plans (one per change), with a template                   |
-| `docs/adr/`         | Architecture decision records: `0001` stack, `0002` hosting and workflow |
+| `docs/adr/`         | Architecture decision records: `0001` stack, `0002` hosting and workflow, `0003` Bootstrap theming |
+| `src/`, `tests/`    | The Astro site (home page and events so far) and its tests               |
 | `DESIGN.md`         | Design spec: tokens, components, accessibility. **Read before UI work.** |
 | `dev-docs/mockup/`  | Home page mockup in design option C: EN, RU and an AI-draft UK page (not yet approved by the pastor) |
 
@@ -207,6 +212,6 @@ npm run build        # production build into dist/
 npm run preview      # serve the production build locally
 npm run check        # all quality gates (run before every push)
 npm test             # unit tests (Vitest)
-npm run test:e2e     # end-to-end and accessibility tests (Playwright + axe)
+npm run test:e2e     # end-to-end and accessibility tests on dist/ (run the build first)
 npm run index:lint   # repo wiki check
 ```

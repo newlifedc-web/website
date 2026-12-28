@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../i18n';
+import { parseInline } from '../lib/inline';
+
+interface Props {
+  text: string;
+  lang: Lang;
+}
+
+/** A short text from a content file with its links; see lib/inline.ts. */
+const parts = parseInline(Astro.props.text, Astro.props.lang);
+---
+
+{parts.map((part) => {
+  if (part.kind === 'text') return part.text;
+  if (part.kind === 'lang') return <span lang={part.lang}>{part.text}</span>;
+  return part.external ? (
+    <a href={part.href} target="_blank" rel="noopener">
+      {part.text}
+    </a>
+  ) : (
+    <a href={part.href}>{part.text}</a>
+  );
+})}

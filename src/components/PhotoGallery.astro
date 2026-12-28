@@ -1,0 +1,113 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import ChevronLeft from 'bootstrap-icons/icons/chevron-left.svg';
+import ChevronRight from 'bootstrap-icons/icons/chevron-right.svg';
+import { ui, type Lang } from '../i18n';
+import Section from './base/Section.astro';
+
+interface Props {
+  lang: Lang;
+  gallery: { collection: 'galleries'; id: CollectionEntry<'galleries'>['id'] };
+}
+
+/** Thumbnails that open a large view. Without JavaScript the links open the photo itself. */
+const { lang, gallery } = Astro.props;
+const t = ui(lang);
+const entry = await getEntry(gallery);
+if (!entry) throw new Error(`Missing gallery ${gallery.id}`);
+const title = entry.data.title[lang];
+const total = entry.data.photos.length;
+const photos = await Promise.all(
+  entry.data.photos.map(async (photo, index) => ({
+    thumb: photo.image,
+    large: (await getImage({ src: photo.image, format: 'webp' })).src,
+    alt: `${photo[lang]} (${String(index + 1)}/${String(total)})`,
+  })),
+);
+---
+
+<Section id="photos" title={title} cream>
+  <p class="mb-0" slot="rail">
+    {t.photoCount(total)}
+  </p>
+  <ul class="photo-grid">
+    {photos.map(({ thumb, large, alt }) => (
+      <li>
+        <a href={large} data-photo>
+          <Image src={thumb} alt={alt} width={480} height={360} fit="cover" loading="lazy" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+<div
+  class="modal fade photo-modal"
+  id="photo-modal"
+  tabindex="-1"
+  aria-label={title}
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content on-navy">
+      <div class="photo-bar">
+        <span id="photo-caption" aria-live="polite"></span>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label={t.close}
+        ></button>
+      </div>
+      <div class="photo-stage">
+        <button type="button" class="photo-nav" data-step="-1" aria-label={t.previousPhoto}>
+          <ChevronLeft class="icon" aria-hidden="true" />
+        </button>
+        <img id="photo-large" alt="" />
+        <button type="button" class="photo-nav" data-step="1" aria-label={t.nextPhoto}>
+          <ChevronRight class="icon" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import Modal from 'bootstrap/js/dist/modal';
+
+  // Arrow keys and buttons move, Esc closes, focus returns to the photo last seen
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-photo]')];
+  const box = document.getElementById('photo-modal');
+  const large = document.querySelector<HTMLImageElement>('#photo-large');
+  const caption = document.getElementById('photo-caption');
+  let current = 0;
+
+  function show(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    if (!link || !large || !caption) return;
+    large.src = link.href;
+    large.alt = link.querySelector('img')?.alt ?? '';
+    caption.textContent = large.alt;
+  }
+
+  if (box) {
+    links.forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(index);
+        Modal.getOrCreateInstance(box).show();
+      });
+    });
+    box.querySelectorAll<HTMLElement>('[data-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        show(current + Number(button.dataset['step']));
+      });
+    });
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    box.addEventListener('hidden.bs.modal', () => links[current]?.focus());
+  }
+</script>

@@ -1,0 +1,101 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import ArrowDown from 'bootstrap-icons/icons/arrow-down.svg';
+import ArrowUpRight from 'bootstrap-icons/icons/arrow-up-right.svg';
+import Facts from '../../../components/Facts.astro';
+import HelpAreas from '../../../components/HelpAreas.astro';
+import TranslationNotice from '../../../components/TranslationNotice.astro';
+import Video from '../../../components/Video.astro';
+import DetailSection from '../../../components/base/DetailSection.astro';
+import PageHero from '../../../components/base/PageHero.astro';
+import { getMinistries } from '../../../content/ministries';
+import { LANGS, ui } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localPath } from '../../../lib/paths';
+import { YOUTUBE } from '../../../site';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    LANGS.map(async (lang) =>
+      (await getMinistries(lang)).map((ministry) => ({
+        params: { lang, slug: ministry.slug },
+        props: { lang, ministry },
+      })),
+    ),
+  );
+  return pages.flat();
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { lang, ministry } = Astro.props;
+const { entry, textLang } = ministry;
+const { title, lead, card, facts, help, helpNote, photos, videos, link, contactLabel } = entry.data;
+const { Content } = await render(entry);
+const hasText = Boolean(entry.body?.trim());
+---
+
+<BaseLayout lang={lang} title={title} description={card}>
+  <PageHero lang={lang} title={title} titleLang={textLang}>
+    <p class="page-lead mb-0" lang={textLang}>
+      {lead}
+    </p>
+  </PageHero>
+
+  <DetailSection backHref={`${localPath(lang)}#ministries`} backLabel={ui(lang).allMinistries}>
+    {textLang !== lang && (
+      <p>
+        <TranslationNotice lang={lang} />
+      </p>
+    )}
+    <div class="stack" lang={textLang}>
+      <Facts lang={lang} facts={facts} />
+      {help.length > 0 && <HelpAreas lang={lang} areas={help} />}
+      {helpNote && <p>{helpNote}</p>}
+      {hasText && (
+        <div class="prose">
+          <Content />
+        </div>
+      )}
+      {photos.length > 0 && (
+        <div class="row g-4">
+          {photos.map((photo, index) => (
+            <div class={index === photos.length - 1 && index % 2 === 0 ? 'col-12' : 'col-sm-6'}>
+              <Image class="page-photo" src={photo.image} alt={photo.alt} />
+              {photo.title && <h2 class="h5 mt-3 mb-1">{photo.title}</h2>}
+              {photo.text && <p class="mb-0">{photo.text}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+      {videos.length > 0 && (
+        <div class="row g-4">
+          {videos.map((video) => (
+            <div class="col-md-6">
+              <Video src={YOUTUBE.video(video.id)} title={video.title} />
+              <h2 class="h6 mt-2 mb-0">{video.title}</h2>
+            </div>
+          ))}
+        </div>
+      )}
+      {link && (
+        <p class="mb-0">
+          <a class="text-link" href={link.url} target="_blank" rel="noopener">
+            {link.label}
+            <ArrowUpRight class="icon ms-1" aria-hidden="true" />
+          </a>
+        </p>
+      )}
+      {contactLabel && (
+        <p class="mb-0">
+          <a class="btn btn-navy" href="#contact">
+            {contactLabel}
+            <ArrowDown class="icon ms-1" aria-hidden="true" />
+          </a>
+        </p>
+      )}
+    </div>
+  </DetailSection>
+</BaseLayout>

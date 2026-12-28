@@ -1,0 +1,30 @@
+---
+import { getMinistries } from '../content/ministries';
+import type { Lang } from '../i18n';
+import { localPath } from '../lib/paths';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Cards in two columns; an odd last one takes the full width. */
+const { lang } = Astro.props;
+const ministries = await getMinistries(lang);
+---
+
+<div class="row g-3">
+  {ministries.map(({ slug, entry, textLang }, index) => (
+    <div class={index === ministries.length - 1 && index % 2 === 0 ? 'col-12' : 'col-md-6'}>
+      <a class="ministry" href={localPath(lang, `ministries/${slug}/`)} lang={textLang}>
+        <span class="icon-tile">
+          <Icon name={entry.data.icon} />
+        </span>
+        <div>
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.card}</p>
+        </div>
+      </a>
+    </div>
+  ))}
+</div>

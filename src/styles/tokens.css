@@ -1,0 +1,23 @@
+/* Design tokens from DESIGN.md. The only place with raw brand colours. */
+:root {
+  --nl-navy: #1f3a5f;
+  --nl-navy-rgb: 31, 58, 95;
+  --nl-navy-dark: #142740;
+  --nl-teal: #2e7d7a;
+  --nl-teal-rgb: 46, 125, 122;
+  --nl-gold: #c9a227;
+  --nl-gold-rgb: 201, 162, 39;
+  --nl-gold-hover: #dbb53a;
+  --nl-gold-active: #b8931f;
+  --nl-cream: #f7f4ee;
+  --nl-ink: #1b2533;
+  --nl-ink-rgb: 27, 37, 51;
+  --nl-muted: #5a6575;
+  --nl-line: #d9dee5;
+  --nl-on-navy-soft: #c4cfdd;
+  --nl-draft-bg: #fbf0d9;
+  --nl-draft-ink: #5c3d00;
+
+  --nl-display: var(--font-lora);
+  --nl-body: var(--font-inter);
+}

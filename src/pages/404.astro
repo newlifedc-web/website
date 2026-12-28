@@ -1,0 +1,33 @@
+---
+import { ui } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localPath } from '../lib/paths';
+
+/** GitHub Pages serves one 404 page for the whole site, so it speaks both languages. */
+const en = ui('en');
+const ru = ui('ru');
+---
+
+<BaseLayout lang="en" title={`${en.notFoundTitle} / ${ru.notFoundTitle}`}>
+  <section class="hero page-hero on-navy">
+    <div class="container">
+      <h1>
+        {en.notFoundTitle}{' '}
+        <span class="second" lang="ru">
+          {ru.notFoundTitle}
+        </span>
+      </h1>
+      <p class="page-lead">
+        {en.notFoundText} <span lang="ru">{ru.notFoundText}</span>
+      </p>
+      <div class="d-grid d-sm-flex gap-2">
+        <a class="btn btn-gold" href={localPath('en')}>
+          {en.homePage}
+        </a>
+        <a class="btn btn-ghost-light" href={localPath('ru')} lang="ru">
+          {ru.homePage}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

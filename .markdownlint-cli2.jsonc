@@ -1,0 +1,13 @@
+{
+  // Website texts only; the project's own documents are covered by the index lint
+  "globs": ["src/content/**/*.md"],
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD041": false,
+    // Headings as the church wrote them
+    "MD026": false,
+    // <span lang="en"> marks words in the other language
+    "MD033": { "allowed_elements": ["span"] },
+  },
+}

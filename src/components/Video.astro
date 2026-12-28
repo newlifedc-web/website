@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  title: string;
+}
+
+/** YouTube in privacy mode: no cookies before the visitor presses play. */
+const { src, title } = Astro.props;
+---
+
+<div class="ratio ratio-16x9 video-frame">
+  <iframe
+    src={src}
+    title={title}
+    loading="lazy"
+    allow="encrypted-media; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>

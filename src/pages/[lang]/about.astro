@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import SundayCard from '../../components/SundayCard.astro';
+import TranslationNotice from '../../components/TranslationNotice.astro';
+import PageHero from '../../components/base/PageHero.astro';
+import Section from '../../components/base/Section.astro';
+import { getAboutSections } from '../../content/about';
+import { getHome } from '../../content/single-pages';
+import { LANGS, ui, type Lang } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CHURCH } from '../../site';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+const home = await getHome(lang);
+const sections = await Promise.all(
+  (await getAboutSections(lang)).map(async (section) => ({
+    ...section,
+    Content: (await render(section.entry)).Content,
+  })),
+);
+const names = [
+  { text: CHURCH.nameEn, lang: 'en' },
+  { text: CHURCH.nameRu, lang: 'ru' },
+];
+if (lang === 'ru') names.reverse();
+/** Sections are numbered in page order; every second one is cream. */
+const place = (index: number) => ({
+  number: String(index + 1).padStart(2, '0'),
+  cream: index % 2 === 1,
+});
+---
+
+<BaseLayout lang={lang} title={t.navAbout}>
+  <PageHero lang={lang} title={t.navAbout}>
+    <p class="page-lead mb-0">
+      <span lang={names[0]?.lang}>{names[0]?.text}</span> ·{' '}
+      <span lang={names[1]?.lang}>{names[1]?.text}</span>
+    </p>
+  </PageHero>
+
+  {sections.map(({ slug, entry, textLang, Content }, index) => (
+    <Section id={slug} title={entry.data.title} {...place(index)}>
+      <div class="row g-4 align-items-start">
+        <div class:list={['prose', entry.data.portrait ? 'col-md-8' : 'col-md-7']}>
+          {textLang !== lang && (
+            <p>
+              <TranslationNotice lang={lang} />
+            </p>
+          )}
+          <div lang={textLang}>
+            <Content />
+          </div>
+        </div>
+        <div class={entry.data.portrait ? 'col-md-4' : 'col-md-5'}>
+          <Image
+            class:list={['page-photo', { 'page-photo-portrait': entry.data.portrait }]}
+            src={entry.data.image}
+            alt={entry.data.alt}
+          />
+        </div>
+      </div>
+    </Section>
+  ))}
+
+  <Section id="values" title={home.valuesTitle} {...place(sections.length)}>
+    <ol class="values-list">
+      {home.values.map((value, index) => (
+        <li>
+          <span class="value-num" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>{value}</span>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="visit" title={home.visitTitle} {...place(sections.length + 1)}>
+    <SundayCard lang={lang} />
+  </Section>
+</BaseLayout>

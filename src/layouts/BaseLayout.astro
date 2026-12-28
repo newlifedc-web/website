@@ -1,0 +1,63 @@
+---
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '../styles/tokens.css';
+import '../styles/bootstrap-theme.css';
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import ContactBand from '../components/base/ContactBand.astro';
+import Footer from '../components/base/Footer.astro';
+import Header from '../components/base/Header.astro';
+import { LANGS, ui, type Lang } from '../i18n';
+import { switchLang, withBase } from '../lib/paths';
+import { CHURCH, DRAFT } from '../site';
+
+interface Props {
+  lang: Lang;
+  /** Page name; the home page has none and shows the site title only. */
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = ui(lang);
+const siteName = lang === 'ru' ? CHURCH.nameRu : CHURCH.nameEn;
+const fullTitle = title ? `${title} — ${siteName}` : t.siteTitle;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {DRAFT && <meta name="robots" content="noindex, nofollow" />}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.siteDescription} />
+    <link rel="icon" type="image/svg+xml" href={withBase('logo-badge.svg')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {LANGS.map((code) => (
+      <link
+        rel="alternate"
+        hreflang={code}
+        href={new URL(switchLang(Astro.url.pathname, code), Astro.site)}
+      />
+    ))}
+    <Font cssVariable="--font-lora" />
+    <Font cssVariable="--font-inter" />
+  </head>
+  <body>
+    <a class="skip-link btn btn-white" href="#main">
+      {t.skipToContent}
+    </a>
+    {DRAFT && (
+      <div class="draft-banner" role="note">
+        {t.draftBanner}
+      </div>
+    )}
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+      <ContactBand lang={lang} />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,83 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import ArrowUpRight from 'bootstrap-icons/icons/arrow-up-right.svg';
+import Facts from '../../../components/Facts.astro';
+import PhotoGallery from '../../../components/PhotoGallery.astro';
+import TranslationNotice from '../../../components/TranslationNotice.astro';
+import DetailSection from '../../../components/base/DetailSection.astro';
+import PageHero from '../../../components/base/PageHero.astro';
+import { getEvents } from '../../../content/events';
+import { LANGS, ui } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { capitalize, clock, longDate } from '../../../lib/dates';
+import { localPath } from '../../../lib/paths';
+
+/** One page per event and language. Hidden events keep their page, so old links still work. */
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    LANGS.map(async (lang) =>
+      (await getEvents(lang)).map((event) => ({
+        params: { lang, slug: event.slug },
+        props: { lang, event },
+      })),
+    ),
+  );
+  return pages.flat();
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { lang, event } = Astro.props;
+const { entry, textLang } = event;
+const { title, date, endDate, time, place, summary, button, image, imageAlt, imageFirst, gallery } =
+  entry.data;
+const bodyLang = entry.data.bodyLang ?? textLang;
+const { Content } = await render(entry);
+const t = ui(lang);
+const dateText = longDate(lang, date, endDate);
+const timeText = time && clock(lang, time);
+const when = capitalize([dateText, timeText].filter(Boolean).join(', '));
+const facts = [
+  { label: t.factDate, value: dateText },
+  ...(timeText ? [{ label: t.factTime, value: timeText }] : []),
+  ...(place ? [{ label: t.factPlace, value: place, lang: textLang }] : []),
+  ...entry.data.facts.map((fact) => ({ ...fact, lang: textLang })),
+];
+const picture = image && { src: image, alt: imageAlt ?? '' };
+const pictureSizes = { widths: [480, 800, 1280], sizes: '(min-width: 1200px) 60rem, 100vw' };
+---
+
+<BaseLayout lang={lang} title={title} description={`${title}, ${when}`}>
+  <PageHero lang={lang} title={title} titleLang={textLang}>
+    <p class="page-lead mb-0">
+      {when}
+      {summary && <span lang={textLang}> · {summary}</span>}
+    </p>
+  </PageHero>
+
+  <DetailSection backHref={`${localPath(lang)}#events`} backLabel={t.allEvents}>
+    <Facts lang={lang} facts={facts} />
+    {picture && imageFirst && <Image class="page-photo mb-4" {...picture} {...pictureSizes} />}
+    {bodyLang !== lang && (
+      <p>
+        <TranslationNotice lang={lang} />
+      </p>
+    )}
+    <div class="prose" lang={bodyLang}>
+      <Content />
+    </div>
+    {button && (
+      <p class="mt-4 mb-0">
+        <a class="btn btn-navy" href={button.url} target="_blank" rel="noopener" lang={textLang}>
+          {button.label}
+          <ArrowUpRight class="icon ms-1" aria-hidden="true" />
+        </a>
+      </p>
+    )}
+    {picture && !imageFirst && <Image class="page-photo mt-4" {...picture} {...pictureSizes} />}
+  </DetailSection>
+
+  {gallery && <PhotoGallery lang={lang} gallery={gallery} />}
+</BaseLayout>

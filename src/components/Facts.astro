@@ -1,0 +1,25 @@
+---
+import type { Lang } from '../i18n';
+import InlineText from './InlineText.astro';
+
+interface Props {
+  lang: Lang;
+  facts: { label: string; value: string; lang?: Lang }[];
+}
+
+/** Date, time, place and so on as hairline rows. */
+const { lang, facts } = Astro.props;
+---
+
+{facts.length > 0 && (
+  <dl class="event-facts">
+    {facts.map((fact) => (
+      <div lang={fact.lang}>
+        <dt>{fact.label}</dt>
+        <dd>
+          <InlineText text={fact.value} lang={lang} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+)}

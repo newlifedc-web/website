@@ -1,0 +1,85 @@
+---
+import { LANGS, LANG_LABELS, ui, type Lang } from '../../i18n';
+import { localPath, switchLang } from '../../lib/paths';
+import { CHURCH } from '../../site';
+import Brand from './Brand.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui(lang);
+const home = localPath(lang);
+const menu = [
+  { label: t.navAbout, href: localPath(lang, 'about/') },
+  { label: t.navFaith, href: `${home}#faith` },
+  { label: t.navEvents, href: `${home}#events` },
+  { label: t.navMinistries, href: `${home}#ministries` },
+  { label: t.navSermons, href: `${home}#sermon` },
+  { label: t.navContact, href: '#contact' },
+];
+---
+
+<header class="site-header sticky-top on-navy">
+  <nav class="navbar navbar-expand-xl navbar-dark py-2" aria-label={t.mainMenu}>
+    <div class="container flex-wrap">
+      <a class="brand" href={home}>
+        <Brand lang={lang} />
+      </a>
+      <button
+        class="navbar-toggler ms-auto"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#nav"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label={t.menu}
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-xl-auto">
+          {menu.map(({ label, href }) => (
+            <li class="nav-item">
+              <a class="nav-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="header-actions">
+        <ul class="lang-switch" aria-label={t.language}>
+          {LANGS.map((code) => (
+            <li>
+              <a
+                href={switchLang(Astro.url.pathname, code)}
+                lang={code}
+                hreflang={code}
+                aria-current={code === lang ? 'page' : undefined}
+              >
+                {LANG_LABELS[code]}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-gold" href={CHURCH.giveUrl} target="_blank" rel="noopener">
+          {t.give}
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  import Collapse from 'bootstrap/js/dist/collapse';
+
+  // Close the phone menu after a tap on a link to a section of the same page
+  const nav = document.getElementById('nav');
+  nav?.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (nav.classList.contains('show')) Collapse.getOrCreateInstance(nav).hide();
+    });
+  });
+</script>

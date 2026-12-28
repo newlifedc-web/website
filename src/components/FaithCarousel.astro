@@ -1,0 +1,87 @@
+---
+import ArrowLeft from 'bootstrap-icons/icons/arrow-left.svg';
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import { getArticles } from '../content/articles';
+import { ui, type Lang } from '../i18n';
+import { localPath } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Articles one at a time, in a loop, never moving by themselves. */
+const { lang } = Astro.props;
+const t = ui(lang);
+const articles = await getArticles(lang);
+const target = '#faith-carousel';
+---
+
+<div
+  class="carousel slide carousel-fade faith-carousel"
+  id="faith-carousel"
+  data-bs-ride="false"
+  data-bs-interval="false"
+  data-bs-wrap="true"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={t.articlesLabel}
+>
+  <div class="carousel-inner" aria-live="polite">
+    {articles.map(({ slug, entry, textLang }, index) => (
+      <div
+        class:list={['carousel-item', { active: index === 0 }]}
+        role="group"
+        aria-label={t.countOf(index + 1, articles.length)}
+      >
+        <div class="faith-card">
+          <h3 lang={textLang}>{entry.data.title}</h3>
+          <p lang={textLang}>{entry.data.card ?? entry.data.lead}</p>
+          <a
+            class="text-link"
+            href={localPath(lang, `articles/${slug}/`)}
+            aria-label={`${t.readMore}: ${entry.data.title}`}
+          >
+            {t.readMore}
+            <ArrowRight class="icon ms-1" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="faith-controls">
+    <button
+      class="faith-arrow"
+      type="button"
+      data-bs-target={target}
+      data-bs-slide="prev"
+      aria-label={t.previous}
+    >
+      <ArrowLeft class="icon" aria-hidden="true" />
+    </button>
+    <div class="carousel-indicators">
+      {articles.map((_, index) => (
+        <button
+          type="button"
+          data-bs-target={target}
+          data-bs-slide-to={index}
+          class={index === 0 ? 'active' : undefined}
+          aria-current={index === 0 ? 'true' : undefined}
+          aria-label={t.showBlock(index + 1)}
+        />
+      ))}
+    </div>
+    <button
+      class="faith-arrow"
+      type="button"
+      data-bs-target={target}
+      data-bs-slide="next"
+      aria-label={t.next}
+    >
+      <ArrowRight class="icon" aria-hidden="true" />
+    </button>
+  </div>
+</div>
+
+<script>
+  import 'bootstrap/js/dist/carousel';
+</script>

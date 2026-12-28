@@ -1,0 +1,27 @@
+---
+import ArrowLeft from 'bootstrap-icons/icons/arrow-left.svg';
+
+interface Props {
+  backHref: string;
+  backLabel: string;
+}
+
+/** Main part of an inner page: a link back in the rail, the content (slot) in the wide column. */
+const { backHref, backLabel } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-rule row g-4">
+      <div class="col-lg-4 col-xl-3">
+        <a class="text-link" href={backHref}>
+          <ArrowLeft class="icon me-1" aria-hidden="true" />
+          {backLabel}
+        </a>
+      </div>
+      <div class="col-lg-8 col-xl-9">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

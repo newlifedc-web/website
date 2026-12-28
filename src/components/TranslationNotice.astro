@@ -1,0 +1,15 @@
+---
+import Translate from 'bootstrap-icons/icons/translate.svg';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Shown where a text exists only in the other language. */
+---
+
+<span class="sample-tag" lang={Astro.props.lang}>
+  <Translate class="icon" aria-hidden="true" />
+  {ui(Astro.props.lang).onlyInOther}
+</span>

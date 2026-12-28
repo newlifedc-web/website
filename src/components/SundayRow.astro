@@ -1,0 +1,28 @@
+---
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import { getHome } from '../content/single-pages';
+import { ui, type Lang } from '../i18n';
+import { clock } from '../lib/dates';
+
+interface Props {
+  lang: Lang;
+}
+
+/** First row of the events list: the service. The script in EventList fills in the date of the next Sunday. */
+const { lang } = Astro.props;
+const t = ui(lang);
+const { sunday } = await getHome(lang);
+const start = sunday[0]?.time ?? '';
+---
+
+<a class="event-row" href="#visit" data-next-sunday={lang}>
+  <div class="event-date" aria-hidden="true">
+    <span class="d">{t.sundayShort}</span>
+    <span class="m">{start}</span>
+  </div>
+  <div>
+    <h3>{t.sundayService}</h3>
+    <p>{`${t.everySunday}, ${clock(lang, start)} · ${t.city}`}</p>
+  </div>
+  <ArrowRight class="icon arrow" aria-hidden="true" />
+</a>

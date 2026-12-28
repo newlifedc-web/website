@@ -1,0 +1,74 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import TranslationNotice from '../../../components/TranslationNotice.astro';
+import DetailSection from '../../../components/base/DetailSection.astro';
+import PageHero from '../../../components/base/PageHero.astro';
+import { getArticles } from '../../../content/articles';
+import { LANGS, ui } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localPath } from '../../../lib/paths';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    LANGS.map(async (lang) => {
+      const articles = await getArticles(lang);
+      return articles.map((article) => ({
+        params: { lang, slug: article.slug },
+        props: { lang, article, others: articles.filter((other) => other !== article) },
+      }));
+    }),
+  );
+  return pages.flat();
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { lang, article, others } = Astro.props;
+const { entry, textLang } = article;
+const { title, lead, statements } = entry.data;
+const { Content } = await render(entry);
+const t = ui(lang);
+---
+
+<BaseLayout lang={lang} title={title} description={lead}>
+  <PageHero lang={lang} title={title} titleLang={textLang}>
+    <p class="page-lead mb-0" lang={textLang}>
+      {lead}
+    </p>
+  </PageHero>
+
+  <DetailSection backHref={`${localPath(lang)}#faith`} backLabel={t.navFaith}>
+    {textLang !== lang && (
+      <p>
+        <TranslationNotice lang={lang} />
+      </p>
+    )}
+    <article
+      class:list={['prose', 'article', { 'article-statements': statements }]}
+      lang={textLang}
+    >
+      <Content />
+    </article>
+    <nav class="also" aria-labelledby="h-also">
+      <h2 class="h5" id="h-also">
+        {t.readAlso}
+      </h2>
+      <ul>
+        {others.map((other) => (
+          <li>
+            <a
+              class="text-link"
+              href={localPath(lang, `articles/${other.slug}/`)}
+              lang={other.textLang}
+            >
+              {other.entry.data.title}
+              <ArrowRight class="icon ms-1" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </DetailSection>
+</BaseLayout>

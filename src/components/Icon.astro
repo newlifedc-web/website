@@ -1,0 +1,56 @@
+---
+import BalloonHeart from 'bootstrap-icons/icons/balloon-heart.svg';
+import Basket from 'bootstrap-icons/icons/basket.svg';
+import Book from 'bootstrap-icons/icons/book.svg';
+import Briefcase from 'bootstrap-icons/icons/briefcase.svg';
+import CameraVideo from 'bootstrap-icons/icons/camera-video.svg';
+import ChatDots from 'bootstrap-icons/icons/chat-dots.svg';
+import Clock from 'bootstrap-icons/icons/clock.svg';
+import CupHot from 'bootstrap-icons/icons/cup-hot.svg';
+import FileEarmarkText from 'bootstrap-icons/icons/file-earmark-text.svg';
+import GeoAlt from 'bootstrap-icons/icons/geo-alt.svg';
+import HandThumbsUp from 'bootstrap-icons/icons/hand-thumbs-up.svg';
+import HouseHeart from 'bootstrap-icons/icons/house-heart.svg';
+import Laptop from 'bootstrap-icons/icons/laptop.svg';
+import MusicNoteBeamed from 'bootstrap-icons/icons/music-note-beamed.svg';
+import PSquare from 'bootstrap-icons/icons/p-square.svg';
+import People from 'bootstrap-icons/icons/people.svg';
+import ShieldCheck from 'bootstrap-icons/icons/shield-check.svg';
+import Sun from 'bootstrap-icons/icons/sun.svg';
+import Tools from 'bootstrap-icons/icons/tools.svg';
+import Translate from 'bootstrap-icons/icons/translate.svg';
+import Tree from 'bootstrap-icons/icons/tree.svg';
+import type { IconName } from '../lib/icon-names';
+
+interface Props {
+  name: IconName;
+}
+
+/** An icon named in a content file; the list of names is in lib/icon-names.ts. */
+const ICONS: Record<IconName, typeof Book> = {
+  'balloon-heart': BalloonHeart,
+  basket: Basket,
+  book: Book,
+  briefcase: Briefcase,
+  'camera-video': CameraVideo,
+  'chat-dots': ChatDots,
+  clock: Clock,
+  'cup-hot': CupHot,
+  'file-earmark-text': FileEarmarkText,
+  'geo-alt': GeoAlt,
+  'hand-thumbs-up': HandThumbsUp,
+  'house-heart': HouseHeart,
+  laptop: Laptop,
+  'music-note-beamed': MusicNoteBeamed,
+  'p-square': PSquare,
+  people: People,
+  'shield-check': ShieldCheck,
+  sun: Sun,
+  tools: Tools,
+  translate: Translate,
+  tree: Tree,
+};
+const Svg = ICONS[Astro.props.name];
+---
+
+<Svg class="icon" aria-hidden="true" />

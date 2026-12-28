@@ -1,0 +1,93 @@
+---
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import GeoAlt from 'bootstrap-icons/icons/geo-alt.svg';
+import Pencil from 'bootstrap-icons/icons/pencil.svg';
+import HelpAreas from '../../components/HelpAreas.astro';
+import InlineText from '../../components/InlineText.astro';
+import PageHero from '../../components/base/PageHero.astro';
+import Section from '../../components/base/Section.astro';
+import { getWelcome } from '../../content/single-pages';
+import { LANGS, ui, type Lang } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { clock } from '../../lib/dates';
+import { CHURCH } from '../../site';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+const page = await getWelcome(lang);
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.lead}>
+  <PageHero lang={lang} title={page.title}>
+    <p class="page-lead mb-4">{page.lead}</p>
+    <p class="mb-3">
+      <GeoAlt class="icon me-2" aria-hidden="true" />
+      <span lang="en">{CHURCH.address}</span>
+    </p>
+    <a class="btn btn-gold btn-lg" href={CHURCH.mapUrl} target="_blank" rel="noopener">
+      {t.directions}
+      <ArrowRight class="icon ms-1" aria-hidden="true" />
+    </a>
+  </PageHero>
+
+  <Section id="week" number="01" title={page.weekTitle}>
+    <p class="rail-lead" slot="rail">
+      <InlineText text={page.weekNote} lang={lang} />
+    </p>
+    <ul class="week">
+      {page.week.map(({ day, items }) => (
+        <li>
+          <h3>{day}</h3>
+          <ul>
+            {items.map(({ time, what, note }) => (
+              <li>
+                <span class="time">{clock(lang, time)}</span>
+                <span class="what">
+                  <InlineText text={what} lang={lang} />
+                  {note && (
+                    <small>
+                      <InlineText text={note} lang={lang} />
+                    </small>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="first-sunday" number="02" title={page.firstSundayTitle} cream>
+    <HelpAreas lang={lang} areas={page.firstSunday} />
+  </Section>
+
+  <Section id="life" number="03" title={page.lifeTitle}>
+    <HelpAreas lang={lang} areas={page.life} />
+  </Section>
+
+  <Section id="questions" number="04" title={page.questionsTitle} cream>
+    {page.questionsDraft && (
+      <p>
+        <span class="sample-tag">
+          <Pencil class="icon" aria-hidden="true" />
+          {t.draftAnswers}
+        </span>
+      </p>
+    )}
+    <div class="row g-4">
+      {page.questions.map(({ question, answer }) => (
+        <div class="col-md-6">
+          <h3 class="h6 mb-1">{question}</h3>
+          <p class="mb-0">
+            <InlineText text={answer} lang={lang} />
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+</BaseLayout>

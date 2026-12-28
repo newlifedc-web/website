@@ -1,0 +1,10 @@
+dist/
+.astro/
+dev-docs/
+docs/
+test-results/
+playwright-report/
+package-lock.json
+index.html
+*.md
+scripts/nbsp.mjs

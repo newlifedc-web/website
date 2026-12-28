@@ -1,0 +1,45 @@
+---
+import Facebook from 'bootstrap-icons/icons/facebook.svg';
+import GeoAlt from 'bootstrap-icons/icons/geo-alt.svg';
+import Instagram from 'bootstrap-icons/icons/instagram.svg';
+import Telegram from 'bootstrap-icons/icons/telegram.svg';
+import Youtube from 'bootstrap-icons/icons/youtube.svg';
+import { ui, type Lang } from '../../i18n';
+import { CHURCH, SOCIAL } from '../../site';
+import Brand from './Brand.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const links = [
+  { name: 'YouTube', href: SOCIAL.youtube, Icon: Youtube },
+  { name: 'Facebook', href: SOCIAL.facebook, Icon: Facebook },
+  { name: 'Instagram', href: SOCIAL.instagram, Icon: Instagram },
+  { name: 'Telegram', href: SOCIAL.telegram, Icon: Telegram },
+];
+---
+
+<footer class="site-footer on-navy">
+  <div class="container">
+    <div class="footer-inner d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 py-4">
+      <div class="brand">
+        <Brand lang={lang} />
+      </div>
+      <p class="d-flex align-items-center gap-2 mb-0 small">
+        <GeoAlt class="icon" aria-hidden="true" />
+        <span lang="en">{CHURCH.address}</span>
+      </p>
+      <ul class="social" aria-label={ui(lang).social}>
+        {links.map(({ name, href, Icon }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener" aria-label={name}>
+              <Icon class="icon" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

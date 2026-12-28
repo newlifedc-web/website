@@ -1,0 +1,29 @@
+---
+import { ui, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Set when the title is in another language than the page. */
+  titleLang?: Lang;
+}
+
+/** Navy band at the top of an inner page: the title, then the slot (lead, buttons). */
+const { lang, title, titleLang } = Astro.props;
+---
+
+<section class="hero page-hero on-navy">
+  <div class="container">
+    <div class="section-rule row g-4">
+      <div class="col-lg-4 col-xl-3">
+        <p class="eyebrow mb-0">{ui(lang).eyebrow}</p>
+      </div>
+      <div class="col-lg-8 col-xl-9">
+        <h1 class="mb-3" lang={titleLang}>
+          {title}
+        </h1>
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>
