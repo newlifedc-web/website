@@ -240,3 +240,11 @@ By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-
 By: Claude Code (claude-opus-5-6) for the owner
 
 - `src/content/events/{en,ru}/new-year.md`: the celebration is at the church's address (confirmed by the owner).
+
+## [2026-12-28] implement | Privacy policy and children's photos policy
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-28-policies.md
+
+- `src/content/policies/`: two documents in EN and RU, marked as drafts until the pastor approves them.
+- `src/pages/[lang]/policies/`, `Footer.astro`: their page and links from every page.
+- `PageHero.astro`: titles with very long words are smaller on phones.

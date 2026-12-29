@@ -4,7 +4,9 @@ import GeoAlt from 'bootstrap-icons/icons/geo-alt.svg';
 import Instagram from 'bootstrap-icons/icons/instagram.svg';
 import Telegram from 'bootstrap-icons/icons/telegram.svg';
 import Youtube from 'bootstrap-icons/icons/youtube.svg';
+import { getPolicies } from '../../content/policies';
 import { ui, type Lang } from '../../i18n';
+import { localPath } from '../../lib/paths';
 import { CHURCH, SOCIAL } from '../../site';
 import Brand from './Brand.astro';
 
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const policies = await getPolicies(lang);
 const links = [
   { name: 'YouTube', href: SOCIAL.youtube, Icon: Youtube },
   { name: 'Facebook', href: SOCIAL.facebook, Icon: Facebook },
@@ -41,5 +44,14 @@ const links = [
         ))}
       </ul>
     </div>
+    <ul class="footer-links" aria-label={ui(lang).policies}>
+      {policies.map(({ slug, entry, textLang }) => (
+        <li>
+          <a href={localPath(lang, `policies/${slug}/`)} lang={textLang}>
+            {entry.data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </footer>

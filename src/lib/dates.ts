@@ -28,6 +28,11 @@ export function longDate(lang: Lang, start: Date, end?: Date): string {
   );
 }
 
+/** "December 28, 2026": a date without the weekday. */
+export function plainDate(lang: Lang, date: Date): string {
+  return tidy(format(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(date));
+}
+
 /** The two lines of the date badge: day (or days) and short month of the first day. */
 export function badge(lang: Lang, start: Date, end?: Date): { day: string; month: string } {
   const sameMonth = end?.getUTCMonth() === start.getUTCMonth();

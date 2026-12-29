@@ -1,0 +1,84 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
+import Pencil from 'bootstrap-icons/icons/pencil.svg';
+import TranslationNotice from '../../../components/TranslationNotice.astro';
+import DetailSection from '../../../components/base/DetailSection.astro';
+import PageHero from '../../../components/base/PageHero.astro';
+import { getPolicies } from '../../../content/policies';
+import { LANGS, ui } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { plainDate } from '../../../lib/dates';
+import { localPath } from '../../../lib/paths';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    LANGS.map(async (lang) => {
+      const policies = await getPolicies(lang);
+      return policies.map((policy) => ({
+        params: { lang, slug: policy.slug },
+        props: { lang, policy, others: policies.filter((other) => other !== policy) },
+      }));
+    }),
+  );
+  return pages.flat();
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { lang, policy, others } = Astro.props;
+const { entry, textLang } = policy;
+const { title, lead, updated, draft } = entry.data;
+const { Content } = await render(entry);
+const t = ui(lang);
+---
+
+<BaseLayout lang={lang} title={title} description={lead}>
+  <PageHero lang={lang} title={title} titleLang={textLang}>
+    <p class="page-lead mb-0" lang={textLang}>
+      {lead}
+    </p>
+  </PageHero>
+
+  <DetailSection backHref={localPath(lang)} backLabel={t.homePage}>
+    {textLang !== lang && (
+      <p>
+        <TranslationNotice lang={lang} />
+      </p>
+    )}
+    <p class="d-flex flex-wrap align-items-center gap-3 mb-4">
+      <span>
+        {t.updated}: {plainDate(lang, updated)}
+      </span>
+      {draft && (
+        <span class="sample-tag">
+          <Pencil class="icon" aria-hidden="true" />
+          {t.draftText}
+        </span>
+      )}
+    </p>
+    <article class="prose" lang={textLang}>
+      <Content />
+    </article>
+    <nav class="also" aria-labelledby="h-also">
+      <h2 class="h5" id="h-also">
+        {t.readAlso}
+      </h2>
+      <ul>
+        {others.map((other) => (
+          <li>
+            <a
+              class="text-link"
+              href={localPath(lang, `policies/${other.slug}/`)}
+              lang={other.textLang}
+            >
+              {other.entry.data.title}
+              <ArrowRight class="icon ms-1" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </DetailSection>
+</BaseLayout>

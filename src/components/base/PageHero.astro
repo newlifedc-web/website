@@ -10,6 +10,8 @@ interface Props {
 
 /** Navy band at the top of an inner page: the title, then the slot (lead, buttons). */
 const { lang, title, titleLang } = Astro.props;
+/** A word like «конфиденциальности» does not fit a phone at the usual size. */
+const longWord = title.split(' ').some((word) => word.length > 14);
 ---
 
 <section class="hero page-hero on-navy">
@@ -19,7 +21,7 @@ const { lang, title, titleLang } = Astro.props;
         <p class="eyebrow mb-0">{ui(lang).eyebrow}</p>
       </div>
       <div class="col-lg-8 col-xl-9">
-        <h1 class="mb-3" lang={titleLang}>
+        <h1 class:list={['mb-3', { 'long-word': longWord }]} lang={titleLang}>
           {title}
         </h1>
         <slot />

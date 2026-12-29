@@ -102,6 +102,19 @@ const articles = defineCollection({
   }),
 });
 
+const policies = defineCollection({
+  loader: markdown('policies'),
+  schema: z.strictObject({
+    title: z.string(),
+    lead: z.string(),
+    order,
+    /** Date of the last change, shown on the page */
+    updated: z.date(),
+    /** true shows "Draft, to be approved by the pastor" */
+    draft: z.boolean().default(false),
+  }),
+});
+
 const about = defineCollection({
   loader: markdown('about'),
   schema: ({ image }) =>
@@ -173,4 +186,13 @@ const galleries = defineCollection({
     }),
 });
 
-export const collections = { events, ministries, articles, about, home, welcome, galleries };
+export const collections = {
+  events,
+  ministries,
+  articles,
+  policies,
+  about,
+  home,
+  welcome,
+  galleries,
+};

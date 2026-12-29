@@ -10,7 +10,7 @@ Source of the Astro site. `pages/` and the folders inside `content/` and `assets
 - [i18n/](i18n/index.md) — interface texts per language
 - [layouts/](layouts/index.md) — the page frame: head, header, contact band, footer
 - [lib/](lib/index.md) — small helpers for addresses, dates and translations
-- pages, one file per page type: [home](pages/[lang]/index.astro), [about](pages/[lang]/about.astro), [welcome](pages/[lang]/welcome.astro), [ministry](pages/[lang]/ministries/[slug].astro), [article](pages/[lang]/articles/[slug].astro), [event](pages/[lang]/events/[slug].astro), ["not found"](pages/404.astro)
+- pages, one file per page type: [home](pages/[lang]/index.astro), [about](pages/[lang]/about.astro), [welcome](pages/[lang]/welcome.astro), [ministry](pages/[lang]/ministries/[slug].astro), [article](pages/[lang]/articles/[slug].astro), [policy](pages/[lang]/policies/[slug].astro), [event](pages/[lang]/events/[slug].astro), ["not found"](pages/404.astro)
 - [styles/](styles/index.md) — design tokens, Bootstrap theme, base styles
 
 ## Files

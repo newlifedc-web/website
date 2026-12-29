@@ -9,6 +9,7 @@ const PATHS = [
     (slug) => `ministries/${slug}/`,
   ),
   ...['why-god', 'why-bible', 'why-jesus'].map((slug) => `articles/${slug}/`),
+  ...['privacy', 'children'].map((slug) => `policies/${slug}/`),
   ...['new-year', 'mens-meeting', 'youth-congress', 'camp-pearl'].map((slug) => `events/${slug}/`),
 ];
 const PAGES = [

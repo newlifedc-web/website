@@ -316,6 +316,14 @@ button:focus-visible,
 .page-hero h1 {
   font-size: clamp(2.4rem, 5vw, 3.6rem);
 }
+.page-hero h1.long-word {
+  font-size: clamp(1.6rem, 7.6vw, 3.6rem);
+}
+@media (min-width: 992px) {
+  .page-hero h1.long-word {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+  }
+}
 .page-lead {
   color: var(--nl-on-navy-soft);
   font-family: var(--nl-display);
@@ -1008,4 +1016,23 @@ button:focus-visible,
 /* Teal misses AA contrast on cream */
 .section-cream .value-num {
   color: var(--nl-navy);
+}
+
+/* Links to the policies under the footer */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 1rem;
+  font-size: 0.875rem;
+}
+.footer-links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+.footer-links a:hover {
+  color: #fff;
 }

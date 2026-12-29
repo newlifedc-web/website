@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badge, capitalize, clock, longDate, nextSunday } from '../../src/lib/dates';
+import { badge, capitalize, clock, longDate, nextSunday, plainDate } from '../../src/lib/dates';
 
 const day = (text: string) => new Date(`${text}T00:00:00Z`);
 
@@ -49,4 +49,9 @@ it.each([
 
 it('starts a line with a capital letter', () => {
   expect(capitalize('пятница, 15 января')).toBe('Пятница, 15 января');
+});
+
+it('writes a date without the weekday', () => {
+  expect(plainDate('en', day('2026-12-28'))).toBe('December 28, 2026');
+  expect(plainDate('ru', day('2026-12-28'))).toBe('28 декабря 2026');
 });

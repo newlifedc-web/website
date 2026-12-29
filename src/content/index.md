@@ -9,6 +9,7 @@ One Markdown file per page or section, in `en/` and `ru/`. The same file name in
 - events/ ([example](events/ru/camp-pearl.md)) — events. To take one off the home page, add `hidden: true` in every language file; to remove it completely, delete the files
 - ministries/ ([example](ministries/ru/fortress.md)) — ministry pages and their cards
 - articles/ ([example](articles/ru/why-god.md)) — articles about Christianity
+- policies/ ([example](policies/ru/privacy.md)) — privacy and children's photos. Change `updated` with every change of the rules; `draft: true` shows that the pastor has not approved the text yet
 - about/ ([example](about/ru/who-we-are.md)) — sections of the About page
 
 One YAML file per language, or per gallery:
@@ -25,4 +26,5 @@ Links in YAML texts: `[text](https://…)` to another site, `[text](/events/camp
 - [articles.ts](articles.ts) — articles in carousel order
 - [events.ts](events.ts) — all queries for events: translations, order, which ones the home page lists
 - [ministries.ts](ministries.ts) — ministries in card order
+- [policies.ts](policies.ts) — policies in footer order
 - [single-pages.ts](single-pages.ts) — texts of the home and welcome pages
