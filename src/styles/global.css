@@ -380,6 +380,9 @@ button:focus-visible,
   font-size: 1.15rem;
   margin: 0 0 0.15rem;
 }
+.event-row-service h3 {
+  font-weight: 700;
+}
 .event-row p {
   margin: 0;
   color: var(--nl-muted);

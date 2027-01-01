@@ -62,6 +62,11 @@ export function nextSunday(now: Date = new Date()): Date {
   return date;
 }
 
+/** Sortable start of an event, "2027-01-15T18:00"; an event without a time comes first on its day. */
+export function startKey(date: Date, time = '00:00'): string {
+  return `${date.toISOString().slice(0, 10)}T${time.padStart(5, '0')}`;
+}
+
 /** "пятница, 15 января" → "Пятница, 15 января", for a date that starts a line. */
 export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);

@@ -17,6 +17,6 @@ Parts of pages for one feature each.
 - [MinistryCards.astro](MinistryCards.astro) — ministry cards of the home page
 - [PhotoGallery.astro](PhotoGallery.astro) — thumbnails and the large view
 - [SundayCard.astro](SundayCard.astro) — Sunday times, address, directions
-- [SundayRow.astro](SundayRow.astro) — the service as the first event, with the next Sunday's date
+- [SundayRow.astro](SundayRow.astro) — the service in the events list, with the next Sunday's date
 - [TranslationNotice.astro](TranslationNotice.astro) — "Available only in Russian" notice
 - [Video.astro](Video.astro) — YouTube player in privacy mode

@@ -264,3 +264,10 @@ By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2027-01-
 - `TranslationNotice.astro`: names the language of the original text.
 - `dev-docs/mockup/*.html`, `index.html`: links to the new site.
 - `docs/editing-guide.{en,ru}.md`: three languages, meaning of `hidden`.
+
+## [2027-01-01] implement | Sunday service in the events list by date
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2027-01-01-events-by-date.md
+
+- `EventList.astro`, `SundayRow.astro`, `src/lib/dates.ts`: one list in date order; the service moves by itself as weeks pass.
+- `global.css`: title of the service in bold.

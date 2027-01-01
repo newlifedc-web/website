@@ -1,8 +1,9 @@
 ---
 import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg';
 import type { LocalEvent } from '../content/events';
+import { getHome } from '../content/single-pages';
 import type { Lang } from '../i18n';
-import { badge, capitalize, clock, longDate } from '../lib/dates';
+import { badge, capitalize, clock, longDate, nextSunday, startKey } from '../lib/dates';
 import { localPath } from '../lib/paths';
 import SundayRow from './SundayRow.astro';
 import TranslationNotice from './TranslationNotice.astro';
@@ -13,18 +14,30 @@ interface Props {
 }
 
 const { lang, events } = Astro.props;
+const { sunday } = await getHome(lang);
+const sundayTime = sunday[0]?.time ?? '00:00';
+
+/** One list by date, the service included. The script below moves it as weeks pass without a new build. */
+const rows = [
+  { starts: startKey(nextSunday(), sundayTime), event: undefined },
+  ...events.map((event) => ({
+    starts: startKey(event.entry.data.date, event.entry.data.time),
+    event,
+  })),
+].sort((a, b) => a.starts.localeCompare(b.starts));
 ---
 
 <div class="event-list">
-  <SundayRow lang={lang} />
-  {events.map(({ slug, entry, textLang }) => {
+  {rows.map(({ starts, event }) => {
+    if (!event) return <SundayRow lang={lang} time={sundayTime} />;
+    const { slug, entry, textLang } = event;
     const { title, date, endDate, time, summary } = entry.data;
     const { day, month } = badge(lang, date, endDate);
     const when = capitalize(
       [longDate(lang, date, endDate), time && clock(lang, time)].filter(Boolean).join(', '),
     );
     return (
-      <a class="event-row" href={localPath(lang, `events/${slug}/`)}>
+      <a class="event-row" href={localPath(lang, `events/${slug}/`)} data-starts={starts}>
         <div class="event-date" aria-hidden="true">
           <span class:list={['d', { 'd-range': endDate }]}>{day}</span>
           <span class="m">{month}</span>
@@ -49,13 +62,20 @@ const { lang, events } = Astro.props;
 
 <script>
   import { isLang } from '../i18n';
-  import { badge, nextSunday } from '../lib/dates';
+  import { badge, nextSunday, startKey } from '../lib/dates';
 
   const row = document.querySelector<HTMLElement>('[data-next-sunday]');
   const lang = row?.dataset['nextSunday'] ?? '';
   if (row && isLang(lang)) {
-    const { day, month } = badge(lang, nextSunday());
+    const sunday = nextSunday();
+    const { day, month } = badge(lang, sunday);
     row.querySelector('.d')?.replaceChildren(day);
     row.querySelector('.m')?.replaceChildren(month);
+
+    const starts = startKey(sunday, row.dataset['time']);
+    const events = [...document.querySelectorAll<HTMLElement>('.event-list [data-starts]')];
+    const later = events.find((event) => (event.dataset['starts'] ?? '') > starts);
+    if (later) later.before(row);
+    else row.parentElement?.append(row);
   }
 </script>

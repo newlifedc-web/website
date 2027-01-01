@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { badge, capitalize, clock, longDate, nextSunday, plainDate } from '../../src/lib/dates';
+import {
+  badge,
+  capitalize,
+  clock,
+  longDate,
+  nextSunday,
+  plainDate,
+  startKey,
+} from '../../src/lib/dates';
 
 const day = (text: string) => new Date(`${text}T00:00:00Z`);
 
@@ -60,4 +68,19 @@ it('writes Ukrainian dates', () => {
   expect(longDate('uk', day('2027-08-01'), day('2027-08-06'))).toBe('1–6 серпня 2027');
   expect(plainDate('uk', day('2026-12-28'))).toBe('28 грудня 2026');
   expect(badge('uk', day('2027-01-15'))).toEqual({ day: '15', month: 'січ' });
+});
+
+it('orders events by day, then by time', () => {
+  const keys = [
+    startKey(day('2027-01-17'), '18:00'),
+    startKey(day('2027-01-17'), '9:30'),
+    startKey(day('2027-01-17')),
+    startKey(day('2026-12-31'), '21:00'),
+  ];
+  expect(keys.sort()).toEqual([
+    '2026-12-31T21:00',
+    '2027-01-17T00:00',
+    '2027-01-17T09:30',
+    '2027-01-17T18:00',
+  ]);
 });

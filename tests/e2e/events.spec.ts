@@ -63,3 +63,28 @@ test('the mockup still opens at its old address', async ({ request }) => {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
+
+// The site is not rebuilt every week, so the page itself must move the service as time passes
+for (const [now, sunday] of [
+  ['2026-12-20T12:00:00-05:00', '2026-12-20'],
+  ['2027-01-12T12:00:00-05:00', '2027-01-17'],
+  ['2027-12-01T12:00:00-05:00', '2027-12-05'],
+] as const) {
+  test(`on ${now.slice(0, 10)} the service stands by date among the events`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(now));
+    for (const lang of ['en', 'ru', 'uk']) {
+      await page.goto(`${lang}/`);
+      const service = page.locator('[data-next-sunday]');
+      await expect(service.locator('.d')).toHaveText(String(Number(sunday.slice(8))));
+      const starts = await page
+        .locator('.event-list .event-row')
+        .evaluateAll(
+          (rows, day) =>
+            rows.map(({ dataset }) => dataset['starts'] ?? `${day}T${dataset['time'] ?? ''}`),
+          sunday,
+        );
+      expect(starts).toContain(`${sunday}T11:00`);
+      expect(starts).toEqual([...starts].sort());
+    }
+  });
+}
