@@ -5,6 +5,6 @@ Pictures used through `astro:assets`, which makes smaller copies at build time. 
 ## Folders
 
 - [about/](about/church-building.jpg) — church building, congregation, pastor
-- [events/](events/camp-pearl.jpg) — event banners and posters
+- [events/](events) — event banners and posters
 - [galleries/](galleries/camp-pearl-2025/01.jpg) — photo galleries; one folder per gallery
 - [ministries/](ministries/fortress.jpg) — photos for the ministry pages

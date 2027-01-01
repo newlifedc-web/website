@@ -248,3 +248,10 @@ By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2026-12-
 - `src/content/policies/`: two documents in EN and RU, marked as drafts until the pastor approves them.
 - `src/pages/[lang]/policies/`, `Footer.astro`: their page and links from every page.
 - `PageHero.astro`: titles with very long words are smaller on phones.
+
+## [2027-01-01] implement | Guide for editors; tests follow the content
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2027-01-01-editing-guide.md
+
+- `docs/editing-guide.{en,ru}.md`: how to edit texts, events, photos and the schedule on GitHub.
+- `tests/e2e/`: tests read the content folders, so adding, hiding or deleting an event does not break them.

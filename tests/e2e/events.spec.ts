@@ -1,22 +1,25 @@
 import { expect, test } from '@playwright/test';
+import { russianOnlyEvent } from './site-content';
 
 test('a Russian-only event shows the original with a notice on the English page', async ({
   page,
 }) => {
-  await page.goto('en/events/mens-meeting/');
+  const slug = russianOnlyEvent();
+  test.skip(!slug, 'every event is translated now');
+  await page.goto(`en/events/${String(slug)}/`);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByText('Available only in Russian')).toBeVisible();
   await expect(page.locator('.prose')).toHaveAttribute('lang', 'ru');
 
-  await page.goto('ru/events/mens-meeting/');
+  await page.goto(`ru/events/${String(slug)}/`);
   await expect(page.getByText('Доступно только на')).toHaveCount(0);
 });
 
 test('the language switch keeps the page', async ({ page }) => {
-  await page.goto('ru/events/camp-pearl/');
+  await page.goto('ru/about/');
   await page.getByRole('link', { name: 'EN', exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/events\/camp-pearl\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Camp Pearl 2027');
+  await expect(page).toHaveURL(/\/en\/about\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('internal links work', async ({ page, request }) => {

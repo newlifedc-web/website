@@ -1,16 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { slugs } from './site-content';
 
 const PATHS = [
   '',
   'about/',
   'welcome/',
-  ...['fortress', 'sunday-school', 'family-gatherings', 'musicals', 'helping-hands'].map(
-    (slug) => `ministries/${slug}/`,
+  ...['ministries', 'articles', 'policies', 'events'].flatMap((collection) =>
+    slugs(collection).map((slug) => `${collection}/${slug}/`),
   ),
-  ...['why-god', 'why-bible', 'why-jesus'].map((slug) => `articles/${slug}/`),
-  ...['privacy', 'children'].map((slug) => `policies/${slug}/`),
-  ...['new-year', 'mens-meeting', 'youth-congress', 'camp-pearl'].map((slug) => `events/${slug}/`),
 ];
 const PAGES = [
   ...['en', 'ru'].flatMap((lang) => PATHS.map((path) => `${lang}/${path}`)),
