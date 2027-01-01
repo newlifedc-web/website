@@ -55,3 +55,9 @@ it('writes a date without the weekday', () => {
   expect(plainDate('en', day('2026-12-28'))).toBe('December 28, 2026');
   expect(plainDate('ru', day('2026-12-28'))).toBe('28 декабря 2026');
 });
+
+it('writes Ukrainian dates', () => {
+  expect(longDate('uk', day('2027-08-01'), day('2027-08-06'))).toBe('1–6 серпня 2027');
+  expect(plainDate('uk', day('2026-12-28'))).toBe('28 грудня 2026');
+  expect(badge('uk', day('2027-01-15'))).toEqual({ day: '15', month: 'січ' });
+});

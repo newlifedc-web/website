@@ -42,7 +42,7 @@ const t = ui(lang);
   <DetailSection backHref={`${localPath(lang)}#faith`} backLabel={t.navFaith}>
     {textLang !== lang && (
       <p>
-        <TranslationNotice lang={lang} />
+        <TranslationNotice lang={lang} textLang={textLang} />
       </p>
     )}
     <article

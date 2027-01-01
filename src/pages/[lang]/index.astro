@@ -15,8 +15,9 @@ import { getListedEvents } from '../../content/events';
 import { getHome } from '../../content/single-pages';
 import { LANGS, ui, type Lang } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { churchNames } from '../../lib/church-names';
 import { localPath } from '../../lib/paths';
-import { CHURCH, YOUTUBE } from '../../site';
+import { YOUTUBE } from '../../site';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -26,7 +27,7 @@ const { lang } = Astro.params as { lang: Lang };
 const t = ui(lang);
 const home = await getHome(lang);
 const events = await getListedEvents(lang);
-const russianFirst = lang === 'ru';
+const [firstName, secondName] = churchNames(lang);
 ---
 
 <BaseLayout lang={lang}>
@@ -43,9 +44,9 @@ const russianFirst = lang === 'ru';
         </div>
         <div class="col-lg-8 col-xl-9">
           <h1 class="mb-4">
-            <span>{russianFirst ? CHURCH.nameRu : CHURCH.nameEn}</span>{' '}
-            <span class="second" lang={russianFirst ? 'en' : 'ru'}>
-              {russianFirst ? CHURCH.nameEn : CHURCH.nameRu}
+            <span lang={firstName.lang}>{firstName.text}</span>{' '}
+            <span class="second" lang={secondName.lang}>
+              {secondName.text}
             </span>
           </h1>
           <div class="d-grid d-sm-flex gap-2 mb-4">

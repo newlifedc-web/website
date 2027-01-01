@@ -4,12 +4,15 @@ import { ui, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
+  /** Language of the text that is shown instead */
+  textLang: Lang;
 }
 
-/** Shown where a text exists only in the other language. */
+/** Shown where a text has no translation into the page's language. */
+const { lang, textLang } = Astro.props;
 ---
 
-<span class="sample-tag" lang={Astro.props.lang}>
+<span class="sample-tag" lang={lang}>
   <Translate class="icon" aria-hidden="true" />
-  {ui(Astro.props.lang).onlyInOther}
+  {ui(lang).onlyIn[textLang]}
 </span>

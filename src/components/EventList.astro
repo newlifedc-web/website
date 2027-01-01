@@ -37,7 +37,7 @@ const { lang, events } = Astro.props;
           </p>
           {textLang !== lang && (
             <p class="mt-1">
-              <TranslationNotice lang={lang} />
+              <TranslationNotice lang={lang} textLang={textLang} />
             </p>
           )}
         </div>

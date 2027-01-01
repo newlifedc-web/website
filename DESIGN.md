@@ -6,7 +6,7 @@ Design spec for the New Life Church site, design option C "Bulletin" (custom Boo
 
 - Calm, warm, readable. Church first, not a startup landing page.
 - Both church names are always visible: Церковь «Новая жизнь» and New Life Church.
-- English and Russian get the same layout; Russian text runs about 15–20% longer, so nothing may depend on English text length.
+- English, Russian and Ukrainian get the same layout; Russian and Ukrainian text runs about 15–20% longer, so nothing may depend on English text length.
 - Phone first: most visitors arrive from Facebook, Telegram and WhatsApp links.
 
 ## Tokens (`src/styles/tokens.css`)

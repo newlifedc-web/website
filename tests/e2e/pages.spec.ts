@@ -11,7 +11,7 @@ const PATHS = [
   ),
 ];
 const PAGES = [
-  ...['en', 'ru'].flatMap((lang) => PATHS.map((path) => `${lang}/${path}`)),
+  ...['en', 'ru', 'uk'].flatMap((lang) => PATHS.map((path) => `${lang}/${path}`)),
   '404.html',
 ];
 

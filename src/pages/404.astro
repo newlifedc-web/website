@@ -3,9 +3,10 @@ import { ui } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { localPath } from '../lib/paths';
 
-/** GitHub Pages serves one 404 page for the whole site, so it speaks both languages. */
+/** GitHub Pages serves one 404 page for the whole site, so it speaks every language. */
 const en = ui('en');
 const ru = ui('ru');
+const uk = ui('uk');
 ---
 
 <BaseLayout lang="en" title={`${en.notFoundTitle} / ${ru.notFoundTitle}`}>
@@ -18,7 +19,8 @@ const ru = ui('ru');
         </span>
       </h1>
       <p class="page-lead">
-        {en.notFoundText} <span lang="ru">{ru.notFoundText}</span>
+        {en.notFoundText} <span lang="ru">{ru.notFoundText}</span>{' '}
+        <span lang="uk">{uk.notFoundText}</span>
       </p>
       <div class="d-grid d-sm-flex gap-2">
         <a class="btn btn-gold" href={localPath('en')}>
@@ -26,6 +28,9 @@ const ru = ui('ru');
         </a>
         <a class="btn btn-ghost-light" href={localPath('ru')} lang="ru">
           {ru.homePage}
+        </a>
+        <a class="btn btn-ghost-light" href={localPath('uk')} lang="uk">
+          {uk.homePage}
         </a>
       </div>
     </div>

@@ -1,5 +1,7 @@
 # dev-docs/mockup/
 
+**Old mockup, kept for reference.** Since 2027-01-01 every page carries a banner with a link to the same page of the new Astro site.
+
 Static home page, About page, event pages and ministry pages mockup in design option C "Bulletin" (since 2026-12-19; Bootstrap 5.3 from a CDN), not yet approved by the pastor. Events are real (announcements of 2026-12-27 and the old site). Public on GitHub Pages for group review, with a draft banner and `noindex` on every page. Open the HTML files in a browser; internet is needed for fonts, Bootstrap and the YouTube embed.
 
 ## Folders

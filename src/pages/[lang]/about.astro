@@ -9,7 +9,7 @@ import { getAboutSections } from '../../content/about';
 import { getHome } from '../../content/single-pages';
 import { LANGS, ui, type Lang } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { CHURCH } from '../../site';
+import { churchNames } from '../../lib/church-names';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -24,11 +24,7 @@ const sections = await Promise.all(
     Content: (await render(section.entry)).Content,
   })),
 );
-const names = [
-  { text: CHURCH.nameEn, lang: 'en' },
-  { text: CHURCH.nameRu, lang: 'ru' },
-];
-if (lang === 'ru') names.reverse();
+const names = churchNames(lang);
 /** Sections are numbered in page order; every second one is cream. */
 const place = (index: number) => ({
   number: String(index + 1).padStart(2, '0'),
@@ -39,8 +35,8 @@ const place = (index: number) => ({
 <BaseLayout lang={lang} title={t.navAbout}>
   <PageHero lang={lang} title={t.navAbout}>
     <p class="page-lead mb-0">
-      <span lang={names[0]?.lang}>{names[0]?.text}</span> ·{' '}
-      <span lang={names[1]?.lang}>{names[1]?.text}</span>
+      <span lang={names[0].lang}>{names[0].text}</span> ·{' '}
+      <span lang={names[1].lang}>{names[1].text}</span>
     </p>
   </PageHero>
 
@@ -50,7 +46,7 @@ const place = (index: number) => ({
         <div class:list={['prose', entry.data.portrait ? 'col-md-8' : 'col-md-7']}>
           {textLang !== lang && (
             <p>
-              <TranslationNotice lang={lang} />
+              <TranslationNotice lang={lang} textLang={textLang} />
             </p>
           )}
           <div lang={textLang}>

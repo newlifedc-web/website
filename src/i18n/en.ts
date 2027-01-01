@@ -48,7 +48,12 @@ export const en = {
   factDate: 'Date',
   factTime: 'Time',
   factPlace: 'Place',
-  onlyInOther: 'Available only in Russian',
+  /** By the language of the text that has no translation */
+  onlyIn: {
+    en: 'Available only in English',
+    ru: 'Available only in Russian',
+    uk: 'Available only in Ukrainian',
+  },
   contactTitle: 'Have questions or need prayer?',
   contactLead: 'We want to help. Call, write, or just come on Sunday.',
   giveOnline: 'Give online',

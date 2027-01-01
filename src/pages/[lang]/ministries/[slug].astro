@@ -47,7 +47,7 @@ const hasText = Boolean(entry.body?.trim());
   <DetailSection backHref={`${localPath(lang)}#ministries`} backLabel={ui(lang).allMinistries}>
     {textLang !== lang && (
       <p>
-        <TranslationNotice lang={lang} />
+        <TranslationNotice lang={lang} textLang={textLang} />
       </p>
     )}
     <div class="stack" lang={textLang}>

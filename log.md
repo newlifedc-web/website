@@ -255,3 +255,12 @@ By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2027-01-
 
 - `docs/editing-guide.{en,ru}.md`: how to edit texts, events, photos and the schedule on GitHub.
 - `tests/e2e/`: tests read the content folders, so adding, hiding or deleting an event does not break them.
+
+## [2027-01-01] implement | Ukrainian as the third language; banner on the old mockup
+
+By: Claude Code (claude-opus-5-6) for the owner · Plan: dev-docs/plans/2027-01-01-ukrainian.md
+
+- `src/content/**/uk`, `src/i18n/uk.ts`: every page in Ukrainian, an AI draft to be proofread before launch.
+- `TranslationNotice.astro`: names the language of the original text.
+- `dev-docs/mockup/*.html`, `index.html`: links to the new site.
+- `docs/editing-guide.{en,ru}.md`: three languages, meaning of `hidden`.

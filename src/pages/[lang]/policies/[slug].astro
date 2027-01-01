@@ -44,7 +44,7 @@ const t = ui(lang);
   <DetailSection backHref={localPath(lang)} backLabel={t.homePage}>
     {textLang !== lang && (
       <p>
-        <TranslationNotice lang={lang} />
+        <TranslationNotice lang={lang} textLang={textLang} />
       </p>
     )}
     <p class="d-flex flex-wrap align-items-center gap-3 mb-4">

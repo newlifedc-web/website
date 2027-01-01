@@ -24,7 +24,15 @@ test('the language switch keeps the page', async ({ page }) => {
 
 test('internal links work', async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const start of ['en/', 'ru/', 'en/welcome/', 'ru/welcome/', 'ru/articles/why-god/']) {
+  for (const start of [
+    'en/',
+    'ru/',
+    'uk/',
+    'en/welcome/',
+    'ru/welcome/',
+    'uk/welcome/',
+    'ru/articles/why-god/',
+  ]) {
     await page.goto(start);
     const links = await page
       .locator('a[href^="/"]')

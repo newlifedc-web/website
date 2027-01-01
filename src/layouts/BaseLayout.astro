@@ -8,8 +8,9 @@ import ContactBand from '../components/base/ContactBand.astro';
 import Footer from '../components/base/Footer.astro';
 import Header from '../components/base/Header.astro';
 import { LANGS, ui, type Lang } from '../i18n';
+import { churchNames } from '../lib/church-names';
 import { switchLang, withBase } from '../lib/paths';
-import { CHURCH, DRAFT } from '../site';
+import { DRAFT } from '../site';
 
 interface Props {
   lang: Lang;
@@ -20,8 +21,8 @@ interface Props {
 
 const { lang, title, description } = Astro.props;
 const t = ui(lang);
-const siteName = lang === 'ru' ? CHURCH.nameRu : CHURCH.nameEn;
-const fullTitle = title ? `${title} — ${siteName}` : t.siteTitle;
+const [siteName] = churchNames(lang);
+const fullTitle = title ? `${title} — ${siteName.text}` : t.siteTitle;
 ---
 
 <!doctype html>

@@ -31,6 +31,9 @@ export interface Localized<T> {
   textLang: Lang;
 }
 
+/** Ukrainian-speaking members read Russian, so it comes before English for them. */
+const fallbacks = (wanted: Lang): readonly Lang[] => (wanted === 'uk' ? ['ru', 'en'] : LANGS);
+
 /** One item per slug, in the wanted language where it exists. */
 export function localize<T extends { id: string }>(
   entries: readonly T[],
@@ -38,7 +41,7 @@ export function localize<T extends { id: string }>(
 ): Localized<T>[] {
   const slugs = [...new Set(entries.map((entry) => splitId(entry.id).slug))];
   return slugs.flatMap((slug) => {
-    const found = pickTranslation(entries, slug, wanted, LANGS);
+    const found = pickTranslation(entries, slug, wanted, fallbacks(wanted));
     return found ? [{ slug, ...found }] : [];
   });
 }

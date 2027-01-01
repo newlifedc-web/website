@@ -62,7 +62,7 @@ const pictureSizes = { widths: [480, 800, 1280], sizes: '(min-width: 1200px) 60r
     {picture && imageFirst && <Image class="page-photo mb-4" {...picture} {...pictureSizes} />}
     {bodyLang !== lang && (
       <p>
-        <TranslationNotice lang={lang} />
+        <TranslationNotice lang={lang} textLang={bodyLang} />
       </p>
     )}
     <div class="prose" lang={bodyLang}>

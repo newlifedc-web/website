@@ -4,7 +4,7 @@ Guidance for Claude Code and other coding agents working in this repository.
 
 ## Project
 
-The new website of New Life Church (Церковь «Новая жизнь»), a Russian-speaking church in Sterling, Virginia: `newlifedc.org`. It replaces a slow, hard-to-edit WordPress + Divi site with a free, fast, secure static site. Visitors are church members, newcomers and their families, in English and Russian. The church owns every account; the site must be easy to hand over to other volunteers.
+The new website of New Life Church (Церковь «Новая жизнь»), a Russian-speaking church in Sterling, Virginia: `newlifedc.org`. It replaces a slow, hard-to-edit WordPress + Divi site with a free, fast, secure static site. Visitors are church members, newcomers and their families, in English, Russian and Ukrainian. The church owns every account; the site must be easy to hand over to other volunteers.
 
 Most changes will be made with AI assistance, so keep the code simple, consistent, typed and documented.
 
@@ -13,8 +13,8 @@ Team: pastor (approves content and design), church tech team of two (build the s
 ## Status
 
 Building version 1 for launch by **Easter, 2027-03-28**. The target moved from the 2027-01-10 demo on 2026-12-18 so the team works without deadline pressure (scope: case study of 2026-10-31; schedule in `dev-docs/plans/2026-12-18-v1-scope.md`).
-In scope now: theme and home page, EN and RU, events, announcements, all old photo galleries, latest YouTube service, preview before publish, privacy-friendly analytics.
-Out of scope: Ukrainian and other languages, statistics dashboard, automatic Facebook posting, any CMS, database or user sign-in. Don't build features outside the agreed scope.
+In scope now: theme and home page, EN, RU and UK (Ukrainian added by the owner on 2027-01-01), events, announcements, all old photo galleries, latest YouTube service, preview before publish, privacy-friendly analytics.
+Out of scope: further languages, statistics dashboard, automatic Facebook posting, any CMS, database or user sign-in. Don't build features outside the agreed scope.
 
 ## Stack
 
@@ -24,7 +24,7 @@ Out of scope: Ukrainian and other languages, statistics dashboard, automatic Fac
 | Framework       | Astro 7.x, static output (`output: 'static'`), no adapter                         |
 | Content         | Markdown files in content collections (`src/content.config.ts`, `glob()` loader)  |
 | UI              | Bootstrap 5.3 (npm) + Bootstrap Icons; design tokens in `src/styles/tokens.css`   |
-| Languages       | Astro i18n routing: `/en/` and `/ru/`                                             |
+| Languages       | Astro i18n routing: `/en/`, `/ru/` and `/uk/`                                     |
 | Validation      | Zod 4 from `astro/zod`: collection schemas and `astro:env`                        |
 | Video           | YouTube privacy-enhanced embed of the channel's uploads playlist; no API key      |
 | Analytics       | Cloudflare Web Analytics (no cookies)                                             |
@@ -40,7 +40,7 @@ No database, no PHP, no server code, no CMS. Record every architecture decision 
 - **One repo, one static site.** No servers, functions or databases. Anything that would need one gets an ADR first.
 - **No secrets in the site.** A static site ships everything to the browser. Deploy tokens live only in the host's and CI's settings. The Cloudflare analytics token and the YouTube embed are public by design.
 - **Content is data:** every Markdown file belongs to a collection with a Zod schema. A page with bad frontmatter fails the build.
-- **Two languages, same structure:** each content entry exists per language with the same slug (`src/content/<collection>/en/<slug>.md` and `.../ru/<slug>.md`). If an entry exists in one language only, the other language shows the original with a notice ("Available only in Russian" / «Доступно только на английском»), via `src/lib/translations.ts` and one notice component. Never machine-translate.
+- **Three languages, same structure:** each content entry exists per language with the same slug (`src/content/<collection>/en/<slug>.md` `.../ru/<slug>.md`, `.../uk/<slug>.md`). If a translation is missing, the page shows the original with a notice ("Available only in Russian" / «Доступно только на английском»), via `src/lib/translations.ts` and one notice component. Ukrainian falls back to Russian, then English. Never machine-translate; the one exception is the Ukrainian text of 2027-01-01, an AI draft ordered by the owner: a fluent speaker must proofread it before launch.
 - **Accessibility target:** WCAG 2.2 AA.
 - **Pastor preview:** GitHub Pages publishes only `main`, so there is no preview link per branch. How the pastor sees changes before they go live: TBD (owner), see ADR 0002.
 - **Design layer is protected:** tokens in `src/styles/tokens.css`, base components in `src/components/base/`. Feature work builds on them and doesn't change them; changes to them need the owner's OK.
@@ -89,7 +89,7 @@ index.md, log.md               repo wiki (plus an index.md in every folder)
 - CI runs the same gates on every push. Deploys happen only from a green CI run; a red build never deploys.
 - `astro check` and ESLint cover code; to see a content mistake quickly, run `npx astro sync`.
 - **Tests:** unit tests for helpers (dates, language switching, slugs). End-to-end tests for key flows (home, language switch, events, gallery) with axe checks on main pages, run in CI on every push.
-- **Manual verification:** every UI change is checked in a real browser at desktop and phone width, in **both languages**, and compared with `DESIGN.md` and the mockup, before it is called done. The plan says what was checked.
+- **Manual verification:** every UI change is checked in a real browser at desktop and phone width, in **every language**, and compared with `DESIGN.md` and the mockup, before it is called done. The plan says what was checked.
 - **Dependencies:** a committed lockfile, Node pinned in `.nvmrc`, Dependabot PRs that are reviewed, not merged blindly.
 
 ### Application patterns
@@ -99,7 +99,7 @@ index.md, log.md               repo wiki (plus an index.md in every folder)
 - Dates: store ISO dates in frontmatter; format per language with `Intl.DateTimeFormat` in one helper. Times are America/New_York.
 - Every UI string comes from `src/i18n/<lang>.ts`; no hard-coded English or Russian in components.
 - Images go through `astro:assets` (`<Image>` / `<Picture>`): sized, compressed, with `alt` text in the page's language. No layout shift.
-- Missing pages: one `404.astro` in both languages (GitHub Pages serves a single 404 page). External links open with `rel="noopener"`.
+- Missing pages: one `404.astro` in every language (GitHub Pages serves a single 404 page). External links open with `rel="noopener"`.
 - Accessibility and performance are part of "done": semantic HTML, `lang` on every page and on mixed-language fragments, keyboard navigation, visible focus, no layout shift.
 
 ### Repo hygiene
@@ -177,7 +177,7 @@ Types: `plan`, `implement`, `add`, `remove`, `change`, `docs`, `decision`, `lint
 ## Rules
 
 - **Design:** UI follows `DESIGN.md` and the approved mockup. Use the tokens; don't invent colours, fonts or spacing.
-- **Language and content:** English and Russian, equal; the church name always appears in both forms: Церковь «Новая жизнь» and New Life Church. Keep text supplied by the pastor or members exactly as given; don't "fix" or machine-translate it. A missing translation is flagged to the team, not generated.
+- **Language and content:** English, Russian and Ukrainian, equal; the church name always appears in both forms: Церковь «Новая жизнь» and New Life Church. Keep text supplied by the pastor or members exactly as given; don't "fix" or machine-translate it. A missing translation is flagged to the team, not generated.
 - **People and photos:** no photos of people without consent; children only with a parent's consent. No members' personal data (phones, home addresses, emails) in the repo: it is public. Only the church's public contacts. The public version of these rules is in `src/content/policies/`; when the site starts to collect something new (analytics, forms), update the privacy policy in the same commit.
 - **Code:** follow the engineering practices above. Small, clearly named modules; comment the _why_. Add tests with behaviour changes, and run `npm run check` before calling work done.
 - **Git until launch:** commit directly to `main`; run `npm run check` before every push. **From launch** (before the DNS switch): a branch per change → pull request → pastor approves the content → the other tech-team member approves the PR → merge to protected `main` = live. Keep `main` green.

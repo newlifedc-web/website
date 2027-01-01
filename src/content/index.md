@@ -4,7 +4,7 @@ All texts of the site, and one module per collection that reads them. Edit the f
 
 ## Folders
 
-One Markdown file per page or section, in `en/` and `ru/`. The same file name in both languages is the same page, and the name becomes the address. A file that exists in one language is shown in the other with a notice.
+One Markdown file per page or section, in `en/`, `ru/` and `uk/`. The same file name in every language is the same page, and the name becomes the address. A missing translation is replaced by the text in another language with a notice.
 
 - [events/](events) (example: `events/ru/camp-pearl.md`) — events. To take one off the home page, add `hidden: true` in every language file; to remove it completely, delete the files
 - ministries/ ([example](ministries/ru/fortress.md)) — ministry pages and their cards
@@ -16,7 +16,7 @@ One YAML file per language, or per gallery:
 
 - home/ ([example](home/ru.yml)) — home page: Sunday times, section titles, values, ways to help
 - welcome/ ([example](welcome/ru.yml)) — "I'm new here": weekly schedule, first Sunday, questions
-- galleries/ ([example](galleries/camp-pearl-2025.yml)) — photo galleries with captions in both languages
+- galleries/ ([example](galleries/camp-pearl-2025.yml)) — photo galleries with captions in every language
 
 Links in YAML texts: `[text](https://…)` to another site, `[text](/events/camp-pearl/)` to our page in the same language.
 

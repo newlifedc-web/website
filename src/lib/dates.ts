@@ -5,15 +5,15 @@ import { TIME_ZONE } from '../site';
  * Event dates have no time zone: "2027-01-15" is that calendar day in Virginia.
  * They are parsed as UTC midnight and always formatted in UTC, so the day never shifts.
  */
-const LOCALE: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU' };
+const LOCALE: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU', uk: 'uk-UA' };
 
 function format(lang: Lang, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   return new Intl.DateTimeFormat(LOCALE[lang], { ...options, timeZone: 'UTC' });
 }
 
-/** ICU puts thin spaces around range dashes and "г." after Russian years; the design uses neither. */
+/** ICU puts thin spaces around range dashes and "г." or "р." after Russian and Ukrainian years; the design uses neither. */
 function tidy(text: string): string {
-  return text.replace(/\s*–\s*(?=\d)/g, '–').replace(/\s*г\.$/, '');
+  return text.replace(/\s*–\s*(?=\d)/g, '–').replace(/\s*[гр]\.$/, '');
 }
 
 /** "Friday, January 15, 2027", or "August 1–6, 2027" for several days. */

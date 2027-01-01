@@ -15,13 +15,13 @@ For people who change texts and events on the church website. You need a browser
 
 - **Your own GitHub account** with two-factor sign-in and access to the repository. The owner of the church account gives access. Do not use someone else's password.
 - **The pastor's approval** of the content.
-- **Both languages:** the Russian and English texts are separate files with the same name.
+- **All three languages:** the Russian, English and Ukrainian texts are separate files with the same name.
 
 The repository is public: anyone can see what you save, and it stays in the history. Do not write home addresses, personal phone numbers or emails.
 
 ## Where each text is
 
-All texts are in the folder [src/content](https://github.com/newlifedc-web/website/tree/main/src/content). For Russian, open `ru` instead of `en`.
+All texts are in the folder [src/content](https://github.com/newlifedc-web/website/tree/main/src/content). For Russian, open `ru` instead of `en`; for Ukrainian, `uk`.
 
 | On the site | File or folder |
 | --- | --- |
@@ -120,11 +120,14 @@ Events do not disappear by themselves. A person takes them off.
 hidden: true
 ```
 
-3. Save, and do the same in the file of the other language.
+3. Save, and do the same in the files of the other two languages.
 
 The event leaves the home page, but its own page stays, so old links from Telegram still work. To bring the event back, delete this line.
 
-You usually do not need to delete the file. If you do: open the file, **⋯ → Delete file**, in both languages. Do not delete the camp page without the tech team: other pages link to it.
+- `hidden: true`: hidden, the event is not on the home page.
+- `hidden: false` or no such line: the event is visible.
+
+You usually do not need to delete the file. If you do: open the file, **⋯ → Delete file**, in all three languages. Do not delete the camp page without the tech team: other pages link to it.
 
 ## Add or replace an event photo
 
@@ -148,7 +151,7 @@ imageAlt: Families at picnic tables under the trees
 
 ## Change the schedule
 
-The schedule is in `.yml` files. The time of the Sunday service is in two places. Change both, in both languages: `home` and `welcome`.
+The schedule is in `.yml` files. The time of the Sunday service is in two places. Change both, in all three languages: `home` and `welcome`.
 
 ```yaml
       - time: '13:15'
@@ -196,7 +199,7 @@ Now a change goes straight to the draft site. After the launch, choose **Create 
 ## Before you save, check
 
 - [ ] The pastor agrees with the content.
-- [ ] Both languages are updated.
+- [ ] All three languages are updated.
 - [ ] The date, time and place are right.
 - [ ] No personal addresses or phone numbers.
 - [ ] There is consent for the photos.

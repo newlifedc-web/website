@@ -14,7 +14,7 @@ const order = z.number().int().positive();
 
 /** Markdown texts: src/content/<name>/<lang>/<slug>.md. The same slug in every language is the same page. */
 const markdown = (name: string) =>
-  glob({ base: `./src/content/${name}`, pattern: ['{en,ru}/*.md'] });
+  glob({ base: `./src/content/${name}`, pattern: ['{en,ru,uk}/*.md'] });
 /** Page texts: src/content/<name>/<lang>.yml */
 const yaml = (name: string) => glob({ base: `./src/content/${name}`, pattern: '*.yml' });
 
@@ -44,7 +44,7 @@ const events = defineCollection({
         /** Photo gallery under the text: file name in src/content/galleries/ */
         gallery: reference('galleries').optional(),
         /** Set when the text below stays in its original language: shows "Available only in …" */
-        bodyLang: z.enum(['en', 'ru']).optional(),
+        bodyLang: z.enum(['en', 'ru', 'uk']).optional(),
       })
       .refine((event) => !event.endDate || event.endDate > event.date, {
         path: ['endDate'],
@@ -180,9 +180,11 @@ const galleries = defineCollection({
   loader: yaml('galleries'),
   schema: ({ image }) =>
     z.strictObject({
-      title: z.strictObject({ en: z.string(), ru: z.string() }),
+      title: z.strictObject({ en: z.string(), ru: z.string(), uk: z.string() }),
       /** Photos of children need a parent's consent */
-      photos: z.array(z.strictObject({ image: image(), en: z.string(), ru: z.string() })),
+      photos: z.array(
+        z.strictObject({ image: image(), en: z.string(), ru: z.string(), uk: z.string() }),
+      ),
     }),
 });
 

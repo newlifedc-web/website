@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
  * read the folders instead of naming single events.
  */
 const ROOT = 'src/content';
-const LANGS = ['en', 'ru'] as const;
+const LANGS = ['en', 'ru', 'uk'] as const;
 type Lang = (typeof LANGS)[number];
 
 /** Page names of a collection in any language, e.g. "camp-pearl". */

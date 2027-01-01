@@ -34,3 +34,4 @@ Implementation plans, one per change (see "Implementation plans" in CLAUDE.md). 
 | 2026-12-28 | [Move every page of the mockup to the Astro site](2026-12-28-mockup-to-astro.md) | done | Claude Code (claude-opus-5-6) |
 | 2026-12-28 | [Privacy policy and children's photos policy](2026-12-28-policies.md) | done | Claude Code (claude-opus-5-6) |
 | 2027-01-01 | [Guide for editors and tests that follow the content](2027-01-01-editing-guide.md) | done | Claude Code (claude-opus-5-6) |
+| 2027-01-01 | [Ukrainian as the third language](2027-01-01-ukrainian.md) | done | Claude Code (claude-opus-5-6) |
